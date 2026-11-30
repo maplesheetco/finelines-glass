@@ -380,6 +380,42 @@ export const SERVICES = [
   {
     title: 'Wine Cellars',
     slug: 'wine-cellars',
+    // Search listing and page heading (see seo.js), naming the service and
+    // where we work, like the railings and shower pages.
+    seoTitle: 'Glass Wine Cellars in Vancouver & Lower Mainland | Finelines Glass',
+    seoDescription: 'Custom glass wine cellars and wine rooms: frameless, black-framed and wood-framed enclosures fitted to your space across Greater Vancouver & the Fraser Valley.',
+    heading: 'Glass Wine Cellars & Wine Rooms',
+    faqHeading: 'Wine Cellar Questions',
+    // Schema.org Service name for the page (seo.js getServiceStructuredData).
+    serviceType: 'Glass wine cellar enclosure installation',
+    catalogName: 'Wine cellar enclosure systems',
+    // Extra intro paragraphs under `detail`. Drawn only from facts already on
+    // the site (wine cellar design pages and project photos).
+    detailMore: [
+      'Most wine cellars start in a space that was never designed for one: under a staircase, in a corner, beside a dining area or in an already finished room. We measure on site and fit the glass, framing and doors to the actual corners, ceilings, floor transitions and openings, including angled ceilings, floor-to-ceiling glass and large entry doors.',
+      'Three systems cover most projects: frameless glass with minimal visible hardware, a modern black frame, or a custom wood frame that ties into the home\'s millwork and stairs. Clear glass, Starphire® low-iron glass for extra clarity, and laminated colored or specialty glass are all options, with the thickness and safety glazing chosen for each project.',
+      'A wine cellar usually involves several trades, including millwork, flooring, electrical, lighting, HVAC and wine-rack fabrication. We work from the designer\'s or architect\'s drawings and the contractor\'s scope, and coordinate our installation with the rest of the construction so the enclosure looks like part of the home.',
+    ],
+    // Photo slideshow beside the heading (components/PhotoSlideshow.jsx).
+    // From the Wine Enclosures collection; no city captions, since the
+    // collection mixes jobs from several cities.
+    heroSlides: [
+      { src: 'project-37', position: 'center 55%' }, // glass wine wall, lounge
+      { src: 'project-36', position: 'center 50%' }, // frameless glass wine room, games room
+      { src: 'project-40', position: 'center 50%' }, // glass wine cellar, brick arches
+      { src: 'project-42', position: 'center 50%' }, // black-framed glass wine wall, media room
+      { src: 'project-41', position: 'center 50%' }, // glass wine wall, feature lighting
+    ],
+    // Photo grid on the service page: these photos from the named collection,
+    // linking to its full gallery on /projects. 50 and 51 are left out
+    // (small originals).
+    gallery: {
+      collection: 'Wine Enclosures',
+      heading: "Wine Cellars We've Installed",
+      intro: 'Frameless wine rooms, glass wine walls, black-framed enclosures, arched and curved glass and a kitchen wine cellar from homes across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
+      photos: ['project-36', 'project-37', 'project-38', 'project-40', 'project-41', 'project-42', 'project-43', 'project-44', 'project-45', 'project-47', 'project-48', 'project-49'],
+      allLabel: 'wine cellar photos',
+    },
     blurb: 'Custom glass-enclosed wine cellars and display rooms built to show off a collection, not hide it.',
     icon: 'wine',
     // Service card background: 800px copy of project-37 (glass wine wall, lounge).
@@ -964,6 +1000,37 @@ export const FAQ_GROUPS = [
         q: 'Do glass railings need engineering?',
         a: 'A glass railing is a life-safety guard, so the guard height, loading, glass, anchorage and supporting structure all have to suit the project and the local building rules. Where engineering is required, we work with the project\'s Structural Engineer and get the system approved before installation.',
         link: { to: '/services/glass-railings/spigot', label: 'How we handle engineering' },
+      },
+    ],
+  },
+  {
+    title: 'Wine cellars',
+    // Also shown on /services/wine-cellars, which carries the FAQPage schema
+    // for this group (the Services page leaves it out of its own).
+    service: 'wine-cellars',
+    faqs: [
+      {
+        q: 'Which wine cellar enclosures do you build?',
+        a: 'Three systems cover most projects: frameless glass enclosures with minimal visible framing, black-framed glass enclosures, and wood-framed enclosures that tie into the home\'s millwork. Each one is custom-measured and built around your room, with fixed panels and glass doors where you need them.',
+        link: { to: '/services/wine-cellars/frameless', label: 'See the frameless system' },
+      },
+      {
+        q: 'Can you build a glass wine cellar under the stairs or in an awkward space?',
+        a: 'Yes. Many wine cellars go under a staircase, into a corner or into a room that is already finished. We fit the glass, framing and doors around angled ceilings, corners, floor transitions and custom openings, and can run the glass floor to ceiling.',
+        link: { to: '/projects#wine-enclosures', label: 'See wine cellar photos' },
+      },
+      {
+        q: 'What kind of glass is used for a wine cellar?',
+        a: 'Regular clear glass, Starphire® low-iron glass for extra clarity with less green tint at the edges, or laminated colored or specialty glass when the design calls for it. Thickness, safety glazing, heat treatment and lamination are chosen to suit the project requirements rather than one standard specification.',
+      },
+      {
+        q: 'Do you work with my designer, contractor and other trades?',
+        a: 'Yes. We work from the designer\'s or architect\'s drawings and the contractor\'s scope, and coordinate with the millwork, flooring, electrical, lighting, HVAC and wine-rack trades so the glass goes in at the right point in the construction.',
+      },
+      {
+        q: 'Can the door hardware match the rest of the room?',
+        a: 'Yes. Hinges, pulls, locks and other fittings can be chosen to suit the framing and the surrounding finishes, in finishes such as chrome, matte black, brushed nickel and brushed gold.',
+        link: { to: '/hardware-finishes', label: 'Browse hardware finishes' },
       },
     ],
   },
