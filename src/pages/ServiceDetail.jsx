@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { COMPANY, SERVICES } from '../data.js';
+import { COMPANY, SERVICES, PROJECTS, FAQ_GROUPS } from '../data.js';
+import { projectAnchor } from './Projects.jsx';
 import { SHOWER_DESIGNS, SHOWER_CUSTOM_LAYOUT, RAILING_DESIGNS, RAILING_CUSTOM_NOTE, WINE_DESIGNS, WINE_CUSTOM_NOTE, PARTITION_DESIGNS, PARTITION_CUSTOM_NOTE, MIRROR_DESIGNS, MIRROR_CUSTOM_NOTE, WINDOW_DESIGNS, WINDOW_CUSTOM_NOTE, SKYLIGHT_DESIGNS, SKYLIGHT_CUSTOM_NOTE, CUSTOM_GLASS_DESIGNS, CUSTOM_GLASS_NOTE } from '../designs.js';
 import ServiceIcon from '../components/ServiceIcon.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -23,6 +24,16 @@ export default function ServiceDetail() {
   const isWindow = slug === 'window-replacement-film';
   const isSkylights = slug === 'skylights';
   const isCustomGlass = slug === 'custom-glass-solutions';
+  // FAQ groups tied to this service (FAQ_GROUPS[].service); their FAQPage
+  // schema is added to the page head at build time by seo.js.
+  const faqs = FAQ_GROUPS.filter((g) => g.service === slug).flatMap((g) => g.faqs);
+  // Railings page: a spread of about a dozen photos from the Glass Railings
+  // collection (every 4th one), linking to the full gallery. The collection
+  // mixes jobs from several cities, so photos are never labelled with a city.
+  const railingCollection = isGlassRailings ? PROJECTS.find((p) => p.name === 'Glass Railings') : null;
+  const railingPhotos = railingCollection
+    ? railingCollection.photos.filter((_, i) => i % 4 === 0).slice(0, 12)
+    : [];
 
   return (
     <>
@@ -31,7 +42,7 @@ export default function ServiceDetail() {
           <p className="service-crumb">
             {COMPANY.shortName} / <Link to="/services">Services</Link> / {service.title}
           </p>
-          <h1>{service.title}</h1>
+          <h1>{service.heading || service.title}</h1>
           <p>{service.blurb}</p>
         </div>
       </section>
@@ -173,6 +184,60 @@ export default function ServiceDetail() {
               {RAILING_CUSTOM_NOTE.body}
             </p>
             <a className="btn btn-primary" href="/request-estimate">Request an Estimate</a>
+          </div>
+        </section>
+      )}
+
+      {railingPhotos.length > 0 && (
+        <section className="block tint">
+          <div className="container">
+            <Reveal>
+              <h2 className="section-heading">Glass Railings We've Installed</h2>
+              <p className="section-subheading">
+                Stair railings, floating-stair glass walls, rooftop and deck guards and a curved
+                landing railing from homes across Greater Vancouver, the Tri-Cities and the Fraser
+                Valley.
+              </p>
+            </Reveal>
+            <div className="project-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
+              {railingPhotos.map((photo, i) => (
+                <Reveal key={photo.src} delay={(i % 3) * 90}>
+                  <Link className="project-card" to={`/projects#${projectAnchor(railingCollection.name)}`}>
+                    <div className="project-card-image-wrap">
+                      <img src={photo.src} alt={photo.label} loading="lazy" />
+                    </div>
+                    <div className="project-card-summary">{photo.label}</div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal>
+              <p style={{ marginTop: 24 }}>
+                <Link to={`/projects#${projectAnchor(railingCollection.name)}`}>
+                  See all {railingCollection.photos.length} glass railing photos &rarr;
+                </Link>
+              </p>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {faqs.length > 0 && (
+        <section className="block">
+          <div className="container" style={{ maxWidth: 760 }}>
+            <Reveal><h2 className="section-heading">Glass Railing Questions</h2></Reveal>
+            {faqs.map((f) => (
+              <details className="faq-item" key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+                {f.link && f.link.to !== `/services/${slug}` && (
+                  <Link className="faq-link" to={f.link.to}>{f.link.label} →</Link>
+                )}
+              </details>
+            ))}
+            <p style={{ marginTop: 20 }}>
+              More answers on our <Link to="/services">services page</Link>.
+            </p>
           </div>
         </section>
       )}
