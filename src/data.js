@@ -95,9 +95,9 @@ export const CITY_PAGES = [
     area: 'Greater Vancouver',
     intro: [
       "Vancouver is home for Finelines Glass. Our shop is on East Kent Avenue, and we work right across the city, from downtown ensuites to West Side homes and commercial spaces.",
-      'Recent Vancouver jobs include exterior and interior glass railings, a glass wine cellar and frameless showers on Bellevue Drive, a wine cellar on Cedarhurst Street, shower enclosures on West 34th, a full ensuite and walk-in closet on West Cordova, the backlit onyx bar and glass shelving at the Marine Drive Skybar, and a Laurier Street home with a steam shower, several custom cut tempered glass shower enclosures and custom shaped mirrors.',
+      'Recent Vancouver jobs include exterior and interior glass railings, a glass wine cellar and frameless showers on Bellevue Drive, a wine cellar on Cedarhurst Street, shower enclosures on West 34th, a full ensuite and walk-in closet on West Cordova, the backlit onyx bar and glass shelving at the Marine Drive Skybar, and a Laurier Street home with a steam shower, several custom cut tempered glass shower enclosures and custom shaped mirrors. On Hamilton Street we enclosed an office in a timber-beam loft with a frameless glass partition and glass swing door.',
     ],
-    projects: ['Laurier St. Vancouver', 'Bellevue Dr. - Vancouver', 'West Cordova - Vancouver', 'Marine Drive - Skybar - Vancouver', 'Cedarhurst St. - Vancouver', 'West 34th Vancouver'],
+    projects: ['Laurier St. Vancouver', 'Hamilton St. Vancouver', 'Bellevue Dr. - Vancouver', 'West Cordova - Vancouver', 'Marine Drive - Skybar - Vancouver', 'Cedarhurst St. - Vancouver', 'West 34th Vancouver'],
     nearby: ['Burnaby', 'Richmond', 'North Vancouver', 'West Vancouver', 'New Westminster'],
   },
   {
@@ -408,6 +408,15 @@ export const SERVICES = [
       'Commercial storefront and entry glazing',
       'Sliding and swing glass doors integrated into the partition',
     ],
+    // Photo grid on the service page: the Hamilton St. office partition job,
+    // linking to its full gallery on /projects.
+    gallery: {
+      collection: 'Hamilton St. Vancouver',
+      heading: 'Recent Office Partition: Hamilton St., Vancouver',
+      intro: 'A frameless clear glass partition and glass swing door enclosing an office in a timber-beam loft, keeping the room bright from the street-side windows.',
+      every: 1,
+      allLabel: 'Hamilton St. photos',
+    },
   },
   {
     title: 'Mirrors',
@@ -503,6 +512,7 @@ export const PROJECTS_PREVIEW = [
   { src: '/images/project-136.webp', caption: 'Langley - Storefront with Frameless Hydraulic Glass Doors' },
   { src: '/images/project-142.webp', caption: 'Delta - Serenity Frameless Sliding Shower Door' },
   { src: '/images/project-146.webp', caption: 'Laurier St. Vancouver - Full-Height Steam Shower Enclosure' },
+  { src: '/images/project-159.webp', caption: 'Hamilton St. Vancouver - Frameless Glass Office Partition' },
 ];
 
 // Projects page gallery, grouped by job instead of one-photo-per-tile. Each
@@ -657,6 +667,17 @@ export const PROJECTS = [
       { src: '/images/project-156.webp', label: 'Master Bath - Freestanding Tub & Glass Shower' },
       { src: '/images/project-157.webp', label: 'Frameless Shower & Oval Mirror - Penny Tile Floor' },
       { src: '/images/project-158.webp', label: 'Frameless Shower Enclosure - Penny Tile Floor' },
+    ],
+  },
+  {
+    name: 'Hamilton St. Vancouver',
+    summary: 'Frameless clear glass office partition with a frameless glass swing door, in a timber-beam loft office',
+    photos: [
+      { src: '/images/project-159.webp', label: 'Frameless Glass Office Partition & Swing Door' },
+      { src: '/images/project-160.webp', label: 'Glass Office Wall Under the Timber Beam' },
+      { src: '/images/project-161.webp', label: 'Glass Office Partition - Corner View' },
+      { src: '/images/project-162.webp', label: 'Floor-to-Ceiling Glass Panels & Door - Side View' },
+      { src: '/images/project-163.webp', label: 'Installation - Setting the Glass Panels' },
     ],
   },
   {
