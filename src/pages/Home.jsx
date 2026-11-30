@@ -5,6 +5,7 @@ import TrustStrip from '../components/TrustStrip.jsx';
 import ServiceGrid from '../components/ServiceGrid.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
 import Reveal from '../components/Reveal.jsx';
+import PhotoSlideshow from '../components/PhotoSlideshow.jsx';
 
 // Auto-advances every 5s. The effect re-arms on every index change, so a
 // manual arrow/dot click resets the countdown instead of fighting with the
@@ -79,10 +80,7 @@ function CompletedWorkCarousel() {
 }
 
 // Homepage hero: a slow crossfade through finished project photos (picked by
-// Lino from the Projects page). The first photo is in the prerendered HTML and
-// loads eagerly with high priority. After the page has loaded, each next photo
-// is fetched one slide ahead, so visitors never download photos they don't
-// reach. Visitors who ask for reduced motion see the first photo only.
+// Lino from the Projects page), shown by components/PhotoSlideshow.jsx.
 const HERO_SLIDES = [
   { src: 'project-2', position: 'center 55%' },  // Bellevue Dr. exterior glass railing
   { src: 'project-3', position: 'center 50%' },  // Richmond shower enclosure
@@ -98,55 +96,6 @@ const HERO_SLIDES = [
   { src: 'project-4', position: 'center 50%' },  // interior glass railing
 ];
 const HERO_INTERVAL = 6000;
-
-function HeroSlideshow() {
-  const [index, setIndex] = useState(0);
-  const [loadRest, setLoadRest] = useState(false);
-  // How many slides are in the page so far (only ever grows).
-  const [mounted, setMounted] = useState(1);
-  useEffect(() => {
-    if (loadRest) setMounted((m) => Math.max(m, Math.min(index + 2, HERO_SLIDES.length)));
-  }, [index, loadRest]);
-
-  useEffect(() => {
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (calm) return undefined;
-    const start = () => setLoadRest(true);
-    if (document.readyState === 'complete') {
-      const t = setTimeout(start, 1200);
-      return () => clearTimeout(t);
-    }
-    window.addEventListener('load', start, { once: true });
-    return () => window.removeEventListener('load', start);
-  }, []);
-
-  useEffect(() => {
-    if (!loadRest) return undefined;
-    const t = setTimeout(() => setIndex((i) => (i + 1) % HERO_SLIDES.length), HERO_INTERVAL);
-    return () => clearTimeout(t);
-  }, [index, loadRest]);
-
-  return (
-    <div className="hero-slides" aria-hidden="true">
-      {HERO_SLIDES.map((slide, i) => {
-        if (i >= mounted) return null;
-        return (
-          <picture key={slide.src} className={`hero-slide${i === index ? ' active' : ''}`}>
-            <source srcSet={`/images/${slide.src}.webp`} type="image/webp" />
-            <img
-              src={`/images/${slide.src}.jpg`}
-              alt=""
-              style={{ objectPosition: slide.position }}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'low'}
-              decoding="async"
-            />
-          </picture>
-        );
-      })}
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -171,7 +120,7 @@ export default function Home() {
             </p>
           </div>
           <div className="hero-graphic">
-            <HeroSlideshow />
+            <PhotoSlideshow slides={HERO_SLIDES} interval={HERO_INTERVAL} />
           </div>
         </div>
       </section>

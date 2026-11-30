@@ -6,6 +6,7 @@ import { SHOWER_DESIGNS, SHOWER_CUSTOM_LAYOUT, RAILING_DESIGNS, RAILING_CUSTOM_N
 import ServiceIcon from '../components/ServiceIcon.jsx';
 import Reveal from '../components/Reveal.jsx';
 import RelatedLinks from '../components/RelatedLinks.jsx';
+import PhotoSlideshow from '../components/PhotoSlideshow.jsx';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -37,20 +38,36 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <section className="page-hero">
+      <section className={`page-hero${service.heroSlides ? ' page-hero-split' : ''}`}>
         <div className="container">
-          <p className="service-crumb">
-            {COMPANY.shortName} / <Link to="/services">Services</Link> / {service.title}
-          </p>
-          <h1>{service.heading || service.title}</h1>
-          <p>{service.blurb}</p>
+          <div className="page-hero-copy">
+            <p className="service-crumb">
+              {COMPANY.shortName} / <Link to="/services">Services</Link> / {service.title}
+            </p>
+            <h1>{service.heading || service.title}</h1>
+            <p>{service.blurb}</p>
+            {service.heroSlides && (
+              <div className="hero-actions" style={{ marginTop: 24 }}>
+                <a className="btn btn-primary" href="/request-estimate">Request an Estimate</a>
+                <a className="btn btn-outline" href={COMPANY.phoneHref}>Call {COMPANY.phone}</a>
+              </div>
+            )}
+          </div>
+          {service.heroSlides && (
+            <PhotoSlideshow
+              slides={service.heroSlides}
+              className="page-hero-slides"
+              label={`${service.heading || service.title} installed by ${COMPANY.shortName}`}
+            />
+          )}
         </div>
       </section>
 
       <section className="block">
         <div className="container service-detail-layout">
           <div className="service-detail-main">
-            <ServiceIcon name={service.icon} />
+            {/* Pages with a photo slideshow up top don't need the small icon. */}
+            {!service.heroSlides && <ServiceIcon name={service.icon} />}
             <Reveal><p className="service-detail-copy">{service.detail}</p></Reveal>
 
             <Reveal delay={80}>

@@ -302,6 +302,16 @@ export const SERVICES = [
     seoTitle: 'Glass Railings in Vancouver & Lower Mainland | Finelines Glass',
     seoDescription: 'Glass stair, deck and balcony railings: base shoe, standoff, post and spigot systems, installed across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
     heading: 'Glass Railings: Interior & Exterior',
+    // Photo slideshow beside the heading (components/PhotoSlideshow.jsx).
+    // From the Bellevue Dr. job and the Glass Railings collection; no city
+    // captions, since collection photos aren't tied to one city.
+    heroSlides: [
+      { src: 'project-2', position: 'center 55%' },  // Bellevue Dr. exterior glass railing
+      { src: 'project-86', position: 'center 50%' }, // glass stair railing, modern entry
+      { src: 'project-10', position: 'center 55%' }, // exterior deck railings
+      { src: 'project-87', position: 'center 62%' }, // floor-to-ceiling glass wall, floating stairs
+      { src: 'project-90', position: 'center 50%' }, // rooftop glass railing, city view
+    ],
     blurb: 'Modern, code-compliant railings for decks, balconies, and staircases that keep your view open instead of blocked.',
     icon: 'railing',
     // Service card background: 800px copy of project-2 (Bellevue Dr. exterior glass railing).
