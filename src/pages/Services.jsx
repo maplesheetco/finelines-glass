@@ -1,15 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { COMPANY, FAQS, FAQ_GROUPS } from '../data.js';
+import { COMPANY, FAQ_GROUPS } from '../data.js';
 import ServiceGrid from '../components/ServiceGrid.jsx';
 import Reveal from '../components/Reveal.jsx';
 
 // FAQPage structured data, so Google can show these questions in search
-// results. Built from the same FAQS list that renders below.
+// results. Built from the same FAQ groups that render below, minus any group
+// that belongs to a service page (FAQ_GROUPS[].service): that page carries
+// the schema for those questions, so Google sees each question marked up once.
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: FAQS.map((f) => ({
+  mainEntity: FAQ_GROUPS.filter((g) => !g.service).flatMap((g) => g.faqs).map((f) => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },

@@ -9,7 +9,7 @@
 //     Google, Facebook, iMessage etc. see the right title without running
 //     JavaScript) and generates /sitemap.xml.
 // ---------------------------------------------------------------------------
-import { COMPANY, SERVICES, CITY_PAGES } from './data.js';
+import { COMPANY, SERVICES, CITY_PAGES, FAQ_GROUPS } from './data.js';
 import { SHOWER_DESIGNS, RAILING_DESIGNS, WINE_DESIGNS, PARTITION_DESIGNS, MIRROR_DESIGNS, WINDOW_DESIGNS, SKYLIGHT_DESIGNS, CUSTOM_GLASS_DESIGNS } from './designs.js';
 import { ARTICLES } from './articles.js';
 
@@ -130,8 +130,8 @@ export function getPageMeta(pathname, now = new Date()) {
       const service = SERVICES.find((s) => s.slug === slug);
       if (service && !designSlug) {
         meta = {
-          title: withBrand(service.title),
-          description: clip(service.blurb),
+          title: service.seoTitle || withBrand(service.title),
+          description: clip(service.seoDescription || service.blurb),
         };
       } else if (service) {
         const design = (DESIGNS_BY_SERVICE[slug] || []).find((d) => d.slug === designSlug);
@@ -148,9 +148,11 @@ export function getPageMeta(pathname, now = new Date()) {
     if (section === 'service-areas' && slug && !designSlug) {
       const city = CITY_PAGES.find((c) => c.slug === slug);
       if (city) {
+        // Most searches that find these pages are "glass railings <city>",
+        // so the title leads with railings.
         meta = {
-          title: `Glass Installation in ${city.name}, BC | ${BRAND}`,
-          description: clip(`Frameless showers, glass railings, mirrors, windows and custom glass installed in ${city.name} and across ${city.area} by Finelines Glass. Free estimates.`),
+          title: `Glass Railings & Showers in ${city.name}, BC | ${BRAND}`,
+          description: clip(`Glass railings for stairs, decks and balconies, frameless showers, mirrors and custom glass installed in ${city.name} and across ${city.area}. Free estimates.`),
         };
       }
     }
@@ -221,6 +223,7 @@ export function getBreadcrumbs(pathname, now = new Date()) {
 export function getStructuredData(pathname) {
   const path = normalizePath(pathname);
   const [, section, slug, extra] = path.split('/');
+  if (section === 'services' && slug && !extra) return getServiceStructuredData(path, slug);
   if (section !== 'service-areas' || !slug || extra) return [];
   const city = CITY_PAGES.find((c) => c.slug === slug);
   if (!city) return [];
@@ -235,6 +238,50 @@ export function getStructuredData(pathname) {
       areaServed: { '@type': 'City', name: `${city.name}, BC` },
     },
   ];
+}
+
+// A service page with its own FAQ group (FAQ_GROUPS[].service) gets a
+// FAQPage block for those questions. The railings page also describes the
+// service itself, with every city we serve, since most searches that reach
+// the site are "glass railings <city>".
+function getServiceStructuredData(path, slug) {
+  const service = SERVICES.find((s) => s.slug === slug);
+  if (!service) return [];
+  const schemas = [];
+  if (slug === 'glass-railings') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Glass railing installation',
+      serviceType: 'Glass railing installation',
+      description: service.seoDescription || service.blurb,
+      url: absoluteUrl(path),
+      image: absoluteUrl(`/images/${service.cardImage}.jpg`),
+      provider: { '@id': `${SITE_URL}/#business` },
+      areaServed: CITY_PAGES.map((c) => ({ '@type': 'City', name: `${c.name}, BC` })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Glass railing systems',
+        itemListElement: RAILING_DESIGNS.map((d) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: d.title, url: absoluteUrl(`${path}/${d.slug}`) },
+        })),
+      },
+    });
+  }
+  const faqs = FAQ_GROUPS.filter((g) => g.service === slug).flatMap((g) => g.faqs);
+  if (faqs.length) {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
+  return schemas;
 }
 
 // Date (YYYY-MM-DD) for a page's <lastmod> in the sitemap: the publish date

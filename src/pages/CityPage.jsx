@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { COMPANY, CITY_PAGES, PROJECTS, COLLECTION_CITIES } from '../data.js';
+import { RAILING_DESIGNS } from '../designs.js';
 import { projectAnchor } from './Projects.jsx';
 import ServiceGrid from '../components/ServiceGrid.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
@@ -34,9 +35,9 @@ export default function CityPage() {
           <p className="service-crumb">
             {COMPANY.shortName} / <Link to="/service-areas">Service Areas</Link> / {city.name}
           </p>
-          <h1>Glass Installation in {city.name}</h1>
+          <h1>Glass Railings, Showers &amp; Custom Glass in {city.name}</h1>
           <p>
-            Showers, railings, mirrors, windows and custom glass, measured and installed by our own
+            Railings, showers, mirrors, windows and custom glass, measured and installed by our own
             team. Serving {city.name} and the rest of {city.area}.
           </p>
           <div className="hero-actions" style={{ marginTop: 24 }}>
@@ -57,7 +58,40 @@ export default function CityPage() {
         </div>
       </section>
 
+      {/* Same wording for every city on purpose: general facts about our
+          railing work only, never a local job or detail we can't back up. */}
       <section className="block tint">
+        <div className="container" style={{ maxWidth: 760 }}>
+          <Reveal><h2 className="section-heading">Glass railings in {city.name}</h2></Reveal>
+          <Reveal delay={60}>
+            <p style={{ lineHeight: 1.7, color: 'var(--gray)' }}>
+              We install interior and exterior glass railings for stairs, landings, decks, balconies
+              and rooftops in {city.name} and across {city.area}. Every railing is measured on site
+              and installed by our own team, and where engineering is required we work with your
+              Structural Engineer before installation.
+            </p>
+          </Reveal>
+          <Reveal delay={100}>
+            <p style={{ lineHeight: 1.7, color: 'var(--gray)', marginBottom: 8 }}>The railing systems we install:</p>
+            <ul className="service-detail-list">
+              {RAILING_DESIGNS.map((d) => (
+                <li key={d.slug}>
+                  <Link to={`/services/glass-railings/${d.slug}`}>{d.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={140}>
+            <p style={{ marginTop: 20 }}>
+              <Link to="/services/glass-railings">Compare glass railing options</Link>
+              {' · '}
+              <Link to="/projects#glass-railings">See our glass railing photos</Link>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="block">
         <div className="container">
           <Reveal><h2 className="section-heading">What we install in {city.name}</h2></Reveal>
           <ServiceGrid />

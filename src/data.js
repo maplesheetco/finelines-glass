@@ -297,6 +297,11 @@ export const SERVICES = [
   {
     title: 'Interior & Exterior Glass Railing',
     slug: 'glass-railings',
+    // Search listing and page heading. People search "glass railings <city>",
+    // so these say "glass railings" and where we work (see seo.js).
+    seoTitle: 'Glass Railings in Vancouver & Lower Mainland | Finelines Glass',
+    seoDescription: 'Glass stair, deck and balcony railings: base shoe, standoff, post and spigot systems, installed across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
+    heading: 'Glass Railings: Interior & Exterior',
     blurb: 'Modern, code-compliant railings for decks, balconies, and staircases that keep your view open instead of blocked.',
     icon: 'railing',
     // Service card background: 800px copy of project-2 (Bellevue Dr. exterior glass railing).
@@ -835,7 +840,15 @@ export const FAQ_GROUPS = [
   },
   {
     title: 'Glass railings',
+    // Also shown on /services/glass-railings, which carries the FAQPage
+    // schema for this group (the Services page leaves it out of its own).
+    service: 'glass-railings',
     faqs: [
+      {
+        q: 'Which glass railing systems do you install?',
+        a: 'We install base shoe (top mount or side mount), standoff, post and spigot glass railing systems, plus custom applications such as embedded floor channels, wood frames and black aluminum frames. The right one depends on the structure, the look you want and the code requirements for the space.',
+        link: { to: '/services/glass-railings', label: 'Compare the railing systems' },
+      },
       {
         q: 'Do you install glass railings for balconies, decks, and stairs?',
         a: 'Yes. We install glass railing systems on balconies, decks, terraces, and staircases for residential and commercial projects, so you keep the view. The right system depends on the design, the supporting structure, the mounting method, and building code requirements.',
@@ -850,6 +863,11 @@ export const FAQ_GROUPS = [
         q: 'Can glass railings be installed on an existing balcony or deck?',
         a: 'Often, yes. The supporting structure, attachment points, finished surfaces, and waterproofing need to be checked first, and some projects need a review by the builder or another qualified professional.',
         link: { to: '/services/glass-railings', label: 'Glass railing options' },
+      },
+      {
+        q: 'Do glass railings need engineering?',
+        a: 'A glass railing is a life-safety guard, so the guard height, loading, glass, anchorage and supporting structure all have to suit the project and the local building rules. Where engineering is required, we work with the project\'s Structural Engineer and get the system approved before installation.',
+        link: { to: '/services/glass-railings/spigot', label: 'How we handle engineering' },
       },
     ],
   },
