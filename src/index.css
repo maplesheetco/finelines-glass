@@ -600,6 +600,35 @@ section.block.tint { background: var(--glass-tint); }
   border-top: 1px solid #dbe4ea;
 }
 
+/* Two-column intro on service pages with a photo hero (heroSlides): the
+   description on the left, an "At a glance" card on the right. */
+.service-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 48px;
+  align-items: center;
+}
+.service-intro-copy { margin: 0; font-size: 1.1rem; max-width: none; }
+.service-intro-card {
+  background: var(--glass-tint);
+  border-radius: 10px;
+  padding: 26px 28px;
+}
+.service-intro-card h2 { margin: 0; color: var(--navy); font-size: 1.15rem; }
+.service-intro-card .service-highlights { margin-top: 14px; }
+/* "Keep exploring" links at the bottom of those pages, in three columns. */
+.service-explore {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+}
+.service-explore h3 { margin: 0 0 14px; color: var(--navy); font-size: 1rem; }
+.service-explore .related-block { margin: 0; padding: 0; border: 0; }
+.service-explore .service-detail-list { margin-bottom: 0; }
+@media (max-width: 860px) {
+  .service-intro, .service-explore { grid-template-columns: 1fr; gap: 28px; }
+}
+
 /* ---------- Completed Work carousel ---------- */
 .carousel { max-width: 900px; margin: 0 auto; }
 .carousel-frame { position: relative; }
@@ -1307,6 +1336,8 @@ form.contact-form textarea { min-height: 120px; resize: vertical; }
   line-height: 1.45;
   color: var(--gray);
 }
+/* A summary line with no project name above it (railings page gallery). */
+.project-card-caption { margin-top: 0; padding-top: 12px; color: var(--navy); font-weight: 600; }
 
 /* ---------- Project lightbox ---------- */
 .lightbox-backdrop {

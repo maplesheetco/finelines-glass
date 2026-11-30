@@ -25,6 +25,7 @@ export default function ServiceDetail() {
   const isWindow = slug === 'window-replacement-film';
   const isSkylights = slug === 'skylights';
   const isCustomGlass = slug === 'custom-glass-solutions';
+  const featured = Boolean(service.heroSlides);
   // FAQ groups tied to this service (FAQ_GROUPS[].service); their FAQPage
   // schema is added to the page head at build time by seo.js.
   const faqs = FAQ_GROUPS.filter((g) => g.service === slug).flatMap((g) => g.faqs);
@@ -63,11 +64,32 @@ export default function ServiceDetail() {
         </div>
       </section>
 
+      {/* Pages with a photo hero (heroSlides) get a two-column intro here and
+          the sidebar links at the bottom of the page instead, so a tall
+          sidebar doesn't leave a gap beside a short intro. */}
+      {featured && (
+        <section className="block">
+          <div className="container service-intro">
+            <Reveal><p className="service-detail-copy service-intro-copy">{service.detail}</p></Reveal>
+            <Reveal delay={80}>
+              <div className="service-intro-card">
+                <h2>At a glance</h2>
+                <ul className="service-highlights">
+                  {service.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {!featured && (
       <section className="block">
         <div className="container service-detail-layout">
           <div className="service-detail-main">
-            {/* Pages with a photo slideshow up top don't need the small icon. */}
-            {!service.heroSlides && <ServiceIcon name={service.icon} />}
+            <ServiceIcon name={service.icon} />
             <Reveal><p className="service-detail-copy">{service.detail}</p></Reveal>
 
             <Reveal delay={80}>
@@ -104,6 +126,7 @@ export default function ServiceDetail() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {isShowerEnclosures && (
         <section className="block tint">
@@ -193,7 +216,7 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {isGlassRailings && (
+      {isGlassRailings && !featured && (
         <section className="block" style={{ textAlign: 'center' }}>
           <div className="container">
             <h2 className="section-heading">{RAILING_CUSTOM_NOTE.heading}</h2>
@@ -206,7 +229,7 @@ export default function ServiceDetail() {
       )}
 
       {railingPhotos.length > 0 && (
-        <section className="block tint">
+        <section className="block">
           <div className="container">
             <Reveal>
               <h2 className="section-heading">Glass Railings We've Installed</h2>
@@ -223,7 +246,7 @@ export default function ServiceDetail() {
                     <div className="project-card-image-wrap">
                       <img src={photo.src} alt={photo.label} loading="lazy" />
                     </div>
-                    <div className="project-card-summary">{photo.label}</div>
+                    <div className="project-card-summary project-card-caption">{photo.label}</div>
                   </Link>
                 </Reveal>
               ))}
@@ -239,8 +262,23 @@ export default function ServiceDetail() {
         </section>
       )}
 
+      {isGlassRailings && featured && (
+        <section className="block tint" style={{ textAlign: 'center' }}>
+          <div className="container">
+            <h2 className="section-heading">{RAILING_CUSTOM_NOTE.heading}</h2>
+            <p className="section-subheading" style={{ margin: '0 auto 28px' }}>
+              {RAILING_CUSTOM_NOTE.body}
+            </p>
+            <div className="hero-actions" style={{ justifyContent: 'center' }}>
+              <a className="btn btn-primary" href="/request-estimate">Request an Estimate</a>
+              <a className="btn btn-outline-navy" href={COMPANY.phoneHref}>Call {COMPANY.phone}</a>
+            </div>
+          </div>
+        </section>
+      )}
+
       {faqs.length > 0 && (
-        <section className="block">
+        <section className={`block${featured ? '' : ' tint'}`}>
           <div className="container" style={{ maxWidth: 760 }}>
             <Reveal><h2 className="section-heading">Glass Railing Questions</h2></Reveal>
             {faqs.map((f) => (
@@ -254,6 +292,30 @@ export default function ServiceDetail() {
             ))}
             <p style={{ marginTop: 20 }}>
               More answers on our <Link to="/services">services page</Link>.
+            </p>
+          </div>
+        </section>
+      )}
+
+      {featured && (
+        <section className="block tint">
+          <div className="container">
+            <Reveal><h2 className="section-heading">Keep exploring</h2></Reveal>
+            <div className="service-explore">
+              <div>
+                <h3>Other services</h3>
+                <ul className="service-detail-list">
+                  {otherServices.map((s) => (
+                    <li key={s.slug}>
+                      <Link to={`/services/${s.slug}`}>{s.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <RelatedLinks serviceSlug={service.slug} />
+            </div>
+            <p className="service-detail-areas" style={{ marginTop: 24 }}>
+              Serving {COMPANY.serviceAreas.join(', ')}.
             </p>
           </div>
         </section>
