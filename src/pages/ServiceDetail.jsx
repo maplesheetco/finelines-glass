@@ -44,7 +44,10 @@ export default function ServiceDetail() {
       : galleryCollection.photos.filter((_, i) => i % (gallery.every || 4) === 0).slice(0, 12);
   // "Unusual layout" call to action, shown right after the photos on pages
   // with a photo hero.
-  const customNote = isShowerEnclosures ? SHOWER_CUSTOM_LAYOUT : isGlassRailings ? RAILING_CUSTOM_NOTE : null;
+  const customNote = isShowerEnclosures ? SHOWER_CUSTOM_LAYOUT
+    : isGlassRailings ? RAILING_CUSTOM_NOTE
+    : isWineCellars ? WINE_CUSTOM_NOTE
+    : null;
 
   return (
     <>
@@ -257,6 +260,44 @@ export default function ServiceDetail() {
         </section>
       )}
 
+      {isWineCellars && (
+        <section className="block tint">
+          <div className="container">
+            <Reveal>
+              <h2 className="section-heading">Typical Wine Cellar Enclosures</h2>
+              <p className="section-subheading">
+                Three proven systems cover most spaces. Each is custom-measured and fabricated
+                around your room — these are a starting point for the conversation, not a fixed menu.
+              </p>
+            </Reveal>
+
+            <div className="shower-design-grid">
+              {WINE_DESIGNS.map((d, i) => (
+                <Reveal key={d.number} delay={i * 60}>
+                  <Link to={`/services/wine-cellars/${d.slug}`} className="shower-design-card card-link">
+                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — installed wine cellar enclosure`} loading="lazy" />
+                    <div className="shower-design-card-body">
+                      <h3>{d.number}. {d.title}</h3>
+                      <p className="shower-design-subtitle">{d.subtitle}</p>
+                      <p>{d.blurb}</p>
+                      <p className="card-link-cta">See the full design details &rarr;</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={100}>
+              <p className="spec-note" style={{ maxWidth: 720 }}>
+                Hardware and finish options for each system — chrome, matte black, brushed nickel,
+                brushed gold/brass, and more — are shown in our{' '}
+                <Link to="/hardware-finishes">Hardware &amp; Finishes</Link> section.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {galleryPhotos.length > 0 && (
         <section className="block">
           <div className="container">
@@ -323,45 +364,7 @@ export default function ServiceDetail() {
       )}
 
 
-      {isWineCellars && (
-        <section className="block tint">
-          <div className="container">
-            <Reveal>
-              <h2 className="section-heading">Typical Wine Cellar Enclosures</h2>
-              <p className="section-subheading">
-                Three proven systems cover most spaces. Each is custom-measured and fabricated
-                around your room — these are a starting point for the conversation, not a fixed menu.
-              </p>
-            </Reveal>
-
-            <div className="shower-design-grid">
-              {WINE_DESIGNS.map((d, i) => (
-                <Reveal key={d.number} delay={i * 60}>
-                  <Link to={`/services/wine-cellars/${d.slug}`} className="shower-design-card card-link">
-                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — installed wine cellar enclosure`} loading="lazy" />
-                    <div className="shower-design-card-body">
-                      <h3>{d.number}. {d.title}</h3>
-                      <p className="shower-design-subtitle">{d.subtitle}</p>
-                      <p>{d.blurb}</p>
-                      <p className="card-link-cta">See the full design details &rarr;</p>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal delay={100}>
-              <p className="spec-note" style={{ maxWidth: 720 }}>
-                Hardware and finish options for each system — chrome, matte black, brushed nickel,
-                brushed gold/brass, and more — are shown in our{' '}
-                <Link to="/hardware-finishes">Hardware &amp; Finishes</Link> section.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {isWineCellars && (
+      {isWineCellars && !featured && (
         <section className="block" style={{ textAlign: 'center' }}>
           <div className="container">
             <h2 className="section-heading">{WINE_CUSTOM_NOTE.heading}</h2>
