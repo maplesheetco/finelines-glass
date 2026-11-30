@@ -248,12 +248,14 @@ function getServiceStructuredData(path, slug) {
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return [];
   const schemas = [];
-  if (slug === 'glass-railings') {
+  // Pages with a serviceType (railings, showers) describe the service, every
+  // city we serve and the systems/layouts offered.
+  if (service.serviceType) {
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: 'Glass railing installation',
-      serviceType: 'Glass railing installation',
+      name: service.serviceType,
+      serviceType: service.serviceType,
       description: service.seoDescription || service.blurb,
       url: absoluteUrl(path),
       image: absoluteUrl(`/images/${service.cardImage}.jpg`),
@@ -261,8 +263,8 @@ function getServiceStructuredData(path, slug) {
       areaServed: CITY_PAGES.map((c) => ({ '@type': 'City', name: `${c.name}, BC` })),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Glass railing systems',
-        itemListElement: RAILING_DESIGNS.map((d) => ({
+        name: service.catalogName || service.title,
+        itemListElement: (DESIGNS_BY_SERVICE[slug] || []).map((d) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: d.title, url: absoluteUrl(`${path}/${d.slug}`) },
         })),

@@ -281,6 +281,41 @@ export const SERVICES = [
   {
     title: 'Frameless Shower Enclosures',
     slug: 'frameless-shower-enclosures',
+    // Search listing and page heading (see seo.js), naming the service and
+    // where we work, like the railings page.
+    seoTitle: 'Frameless Showers in Vancouver & Lower Mainland | Finelines Glass',
+    seoDescription: 'Custom frameless glass showers: inline, L-shape, neo-angle and sliding enclosures, steam showers and tub panels across Greater Vancouver and the Fraser Valley.',
+    heading: 'Frameless Shower Enclosures',
+    faqHeading: 'Shower Enclosure Questions',
+    // Schema.org Service name for the page (seo.js getServiceStructuredData).
+    serviceType: 'Frameless shower enclosure installation',
+    catalogName: 'Shower enclosure layouts',
+    // Extra intro paragraphs under `detail`. Drawn only from facts already on
+    // the site (shower design pages, FAQs and project photos).
+    detailMore: [
+      'Most of the work happens before the glass arrives. We check that the walls are plumb, the curb is level and the door swing clears the vanity and fixtures, then plan the configuration, hardware placement and clearances around your bathroom rather than a standard size.',
+      'Inline, L-shape (return panel), neo-angle and sliding layouts cover most bathrooms, and we also build steam shower enclosures, bathtub glass panels and floor-to-ceiling glass. Clear, low-iron, frosted, satin-etch and tinted glass are all options, with hinges and handles in chrome, matte black, brushed nickel, brushed gold and more.',
+      'Frameless is our focus, and we install framed enclosures when a project calls for them. We work with homeowners, designers and contractors on renovations and new builds, and can supply matching custom mirrors for the same bathroom.',
+    ],
+    // Photo slideshow beside the heading (components/PhotoSlideshow.jsx).
+    // From the Shower Enclosures collection and the Laurier St. and Delta
+    // jobs; no city captions, since collection photos aren't tied to a city.
+    heroSlides: [
+      { src: 'project-52', position: 'center 50%' },  // frameless shower, marble ensuite
+      { src: 'project-63', position: 'center 50%' },  // frameless shower, spa bathroom
+      { src: 'project-54', position: 'center 50%' },  // frameless shower & freestanding tub
+      { src: 'project-155', position: 'center 55%' }, // corner shower enclosure & vanity mirror
+      { src: 'project-142', position: 'center 50%' }, // frameless sliding shower door, marble
+    ],
+    // Photo grid on the service page: these photos from the named collection,
+    // linking to its full gallery on /projects.
+    gallery: {
+      collection: 'Shower Enclosures',
+      heading: "Shower Enclosures We've Installed",
+      intro: 'Frameless walk-in, corner and neo-angle showers, steam showers, frosted and satin-etch privacy glass, tinted and black-framed enclosures from homes across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
+      photos: ['project-52', 'project-55', 'project-56', 'project-57', 'project-60', 'project-62', 'project-66', 'project-69', 'project-72', 'project-75', 'project-76', 'project-77'],
+      allLabel: 'shower enclosure photos',
+    },
     blurb: 'Turn a bathroom into a spa-like retreat with a custom frameless glass shower, cut and installed to fit your space exactly.',
     icon: 'shower',
     // Service card background: 800px copy of project-9 (West 34th Vancouver shower enclosures).
@@ -319,6 +354,16 @@ export const SERVICES = [
       { src: 'project-87', position: 'center 62%' }, // floor-to-ceiling glass wall, floating stairs
       { src: 'project-90', position: 'center 50%' }, // rooftop glass railing, city view
     ],
+    faqHeading: 'Glass Railing Questions',
+    serviceType: 'Glass railing installation',
+    catalogName: 'Glass railing systems',
+    gallery: {
+      collection: 'Glass Railings',
+      heading: "Glass Railings We've Installed",
+      intro: 'Stair railings, floating-stair glass walls, rooftop and deck guards and a curved landing railing from homes across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
+      every: 4,
+      allLabel: 'glass railing photos',
+    },
     blurb: 'Modern, code-compliant railings for decks, balconies, and staircases that keep your view open instead of blocked.',
     icon: 'railing',
     // Service card background: 800px copy of project-2 (Bellevue Dr. exterior glass railing).
@@ -832,6 +877,9 @@ export const FAQ_GROUPS = [
   },
   {
     title: 'Shower enclosures',
+    // Also shown on /services/frameless-shower-enclosures, which carries the
+    // FAQPage schema for this group (the Services page leaves it out).
+    service: 'frameless-shower-enclosures',
     faqs: [
       {
         q: 'What types of glass shower enclosures do you install?',
@@ -852,6 +900,16 @@ export const FAQ_GROUPS = [
         q: 'How do I choose the right shower hardware finish?',
         a: 'Most people match the hinges and handles to their faucets, shower fixtures, and cabinet handles. Popular options include polished chrome, brushed nickel, matte black, and brass or bronze tones. Availability varies by hardware style.',
         link: { to: '/hardware-finishes', label: 'Browse hardware finishes' },
+      },
+      {
+        q: 'Which shower layouts do you install?',
+        a: 'Four layouts cover most bathrooms: a frameless inline shower (door and fixed panel), an inline with a return panel (L-shape), a neo-angle shower built into a corner, and a Serenity frameless slider for wider openings. When none of them suits the space, we work out a custom configuration around your walls, windows and fixtures.',
+        link: { to: '/services/frameless-shower-enclosures/inline', label: 'See the shower layouts' },
+      },
+      {
+        q: 'Do you install steam showers and bathtub glass?',
+        a: 'Yes. Along with walk-in showers, we install steam shower enclosures with glass doors and panels up to the ceiling, and frameless glass panels for bathtubs.',
+        link: { to: '/projects#shower-enclosures', label: 'See shower photos' },
       },
     ],
   },

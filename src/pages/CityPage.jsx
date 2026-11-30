@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { COMPANY, CITY_PAGES, PROJECTS, COLLECTION_CITIES } from '../data.js';
-import { RAILING_DESIGNS } from '../designs.js';
+import { RAILING_DESIGNS, SHOWER_DESIGNS } from '../designs.js';
 import { projectAnchor } from './Projects.jsx';
 import ServiceGrid from '../components/ServiceGrid.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
@@ -91,7 +91,40 @@ export default function CityPage() {
         </div>
       </section>
 
+      {/* Same wording for every city on purpose, like the railings section:
+          general facts about our shower work only. */}
       <section className="block">
+        <div className="container" style={{ maxWidth: 760 }}>
+          <Reveal><h2 className="section-heading">Frameless showers in {city.name}</h2></Reveal>
+          <Reveal delay={60}>
+            <p style={{ lineHeight: 1.7, color: 'var(--gray)' }}>
+              We install custom frameless shower enclosures, steam showers and bathtub glass panels in{' '}
+              {city.name} and across {city.area}. Every enclosure is measured on site and built around
+              your walls, curb and fixtures, and we install framed enclosures when a project calls for
+              them.
+            </p>
+          </Reveal>
+          <Reveal delay={100}>
+            <p style={{ lineHeight: 1.7, color: 'var(--gray)', marginBottom: 8 }}>The shower layouts we install:</p>
+            <ul className="service-detail-list">
+              {SHOWER_DESIGNS.map((d) => (
+                <li key={d.slug}>
+                  <Link to={`/services/frameless-shower-enclosures/${d.slug}`}>{d.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={140}>
+            <p style={{ marginTop: 20 }}>
+              <Link to="/services/frameless-shower-enclosures">Compare shower enclosure options</Link>
+              {' · '}
+              <Link to="/projects#shower-enclosures">See our shower photos</Link>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="block tint">
         <div className="container">
           <Reveal><h2 className="section-heading">What we install in {city.name}</h2></Reveal>
           <ServiceGrid />

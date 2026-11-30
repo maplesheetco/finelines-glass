@@ -29,13 +29,22 @@ export default function ServiceDetail() {
   // FAQ groups tied to this service (FAQ_GROUPS[].service); their FAQPage
   // schema is added to the page head at build time by seo.js.
   const faqs = FAQ_GROUPS.filter((g) => g.service === slug).flatMap((g) => g.faqs);
-  // Railings page: a spread of about a dozen photos from the Glass Railings
-  // collection (every 4th one), linking to the full gallery. The collection
-  // mixes jobs from several cities, so photos are never labelled with a city.
-  const railingCollection = isGlassRailings ? PROJECTS.find((p) => p.name === 'Glass Railings') : null;
-  const railingPhotos = railingCollection
-    ? railingCollection.photos.filter((_, i) => i % 4 === 0).slice(0, 12)
-    : [];
+  // Photo grid from one PROJECTS collection (SERVICES[].gallery): either a
+  // hand-picked list of photos or every Nth one, about a dozen, linking to the
+  // full gallery. Collections mix jobs from several cities, so photos are
+  // never labelled with a city.
+  const gallery = service.gallery;
+  const galleryCollection = gallery ? PROJECTS.find((p) => p.name === gallery.collection) : null;
+  const galleryPhotos = !galleryCollection
+    ? []
+    : gallery.photos
+      ? gallery.photos
+        .map((name) => galleryCollection.photos.find((ph) => ph.src === `/images/${name}.webp`))
+        .filter(Boolean)
+      : galleryCollection.photos.filter((_, i) => i % (gallery.every || 4) === 0).slice(0, 12);
+  // "Unusual layout" call to action, shown right after the photos on pages
+  // with a photo hero.
+  const customNote = isShowerEnclosures ? SHOWER_CUSTOM_LAYOUT : isGlassRailings ? RAILING_CUSTOM_NOTE : null;
 
   return (
     <>
@@ -159,7 +168,7 @@ export default function ServiceDetail() {
               </p>
             </Reveal>
 
-            <div className="shower-design-grid">
+            <div className="shower-design-grid shower-design-grid-four">
               {SHOWER_DESIGNS.map((d, i) => (
                 <Reveal key={d.number} delay={i * 60}>
                   <Link to={`/services/frameless-shower-enclosures/${d.slug}`} className="shower-design-card card-link">
@@ -186,7 +195,7 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {isShowerEnclosures && (
+      {isShowerEnclosures && !featured && (
         <section className="block" style={{ textAlign: 'center' }}>
           <div className="container">
             <h2 className="section-heading">{SHOWER_CUSTOM_LAYOUT.heading}</h2>
@@ -248,21 +257,17 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {railingPhotos.length > 0 && (
+      {galleryPhotos.length > 0 && (
         <section className="block">
           <div className="container">
             <Reveal>
-              <h2 className="section-heading">Glass Railings We've Installed</h2>
-              <p className="section-subheading">
-                Stair railings, floating-stair glass walls, rooftop and deck guards and a curved
-                landing railing from homes across Greater Vancouver, the Tri-Cities and the Fraser
-                Valley.
-              </p>
+              <h2 className="section-heading">{gallery.heading}</h2>
+              <p className="section-subheading">{gallery.intro}</p>
             </Reveal>
             <div className="project-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
-              {railingPhotos.map((photo, i) => (
+              {galleryPhotos.map((photo, i) => (
                 <Reveal key={photo.src} delay={(i % 3) * 90}>
-                  <Link className="project-card" to={`/projects#${projectAnchor(railingCollection.name)}`}>
+                  <Link className="project-card" to={`/projects#${projectAnchor(galleryCollection.name)}`}>
                     <div className="project-card-image-wrap">
                       <img src={photo.src} alt={photo.label} loading="lazy" />
                     </div>
@@ -273,8 +278,8 @@ export default function ServiceDetail() {
             </div>
             <Reveal>
               <p style={{ marginTop: 24 }}>
-                <Link to={`/projects#${projectAnchor(railingCollection.name)}`}>
-                  See all {railingCollection.photos.length} glass railing photos &rarr;
+                <Link to={`/projects#${projectAnchor(galleryCollection.name)}`}>
+                  See all {galleryCollection.photos.length} {gallery.allLabel} &rarr;
                 </Link>
               </p>
             </Reveal>
@@ -282,12 +287,12 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {isGlassRailings && featured && (
+      {featured && customNote && (
         <section className="block tint" style={{ textAlign: 'center' }}>
           <div className="container">
-            <h2 className="section-heading">{RAILING_CUSTOM_NOTE.heading}</h2>
+            <h2 className="section-heading">{customNote.heading}</h2>
             <p className="section-subheading" style={{ margin: '0 auto 28px' }}>
-              {RAILING_CUSTOM_NOTE.body}
+              {customNote.body}
             </p>
             <div className="hero-actions" style={{ justifyContent: 'center' }}>
               <a className="btn btn-primary" href="/request-estimate">Request an Estimate</a>
@@ -300,7 +305,7 @@ export default function ServiceDetail() {
       {faqs.length > 0 && (
         <section className={`block${featured ? '' : ' tint'}`}>
           <div className="container" style={{ maxWidth: 760 }}>
-            <Reveal><h2 className="section-heading">Glass Railing Questions</h2></Reveal>
+            <Reveal><h2 className="section-heading">{service.faqHeading || 'Common Questions'}</h2></Reveal>
             {faqs.map((f) => (
               <details className="faq-item" key={f.q}>
                 <summary>{f.q}</summary>
