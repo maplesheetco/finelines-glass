@@ -600,34 +600,19 @@ section.block.tint { background: var(--glass-tint); }
   border-top: 1px solid #dbe4ea;
 }
 
-/* Two-column intro on service pages with a photo hero (heroSlides): the
-   description on the left, an "At a glance" card on the right. */
-.service-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 48px;
-  align-items: center;
-}
-.service-intro-copy { margin: 0; font-size: 1.1rem; max-width: none; }
+/* "At a glance" card under the intro on service pages with a photo hero
+   (heroSlides), and a slightly tighter sidebar beside it. */
 .service-intro-card {
   background: var(--glass-tint);
   border-radius: 10px;
-  padding: 26px 28px;
+  padding: 24px 26px;
+  margin-top: 26px;
+  max-width: 640px;
 }
 .service-intro-card h2 { margin: 0; color: var(--navy); font-size: 1.15rem; }
 .service-intro-card .service-highlights { margin-top: 14px; }
-/* "Keep exploring" links at the bottom of those pages, in three columns. */
-.service-explore {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px;
-}
-.service-explore h3 { margin: 0 0 14px; color: var(--navy); font-size: 1rem; }
-.service-explore .related-block { margin: 0; padding: 0; border: 0; }
-.service-explore .service-detail-list { margin-bottom: 0; }
-@media (max-width: 860px) {
-  .service-intro, .service-explore { grid-template-columns: 1fr; gap: 28px; }
-}
+.service-detail-aside-compact .service-detail-list { gap: 8px; }
+.service-detail-aside-compact .related-block { margin-top: 16px; padding-top: 14px; }
 
 /* ---------- Completed Work carousel ---------- */
 .carousel { max-width: 900px; margin: 0 auto; }
