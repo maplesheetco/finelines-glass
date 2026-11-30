@@ -64,22 +64,42 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* Pages with a photo hero (heroSlides) get a two-column intro here and
-          the sidebar links at the bottom of the page instead, so a tall
-          sidebar doesn't leave a gap beside a short intro. */}
+      {/* Pages with a photo hero (heroSlides): the longer description and an
+          "At a glance" card on the left, the usual sidebar on the right. */}
       {featured && (
         <section className="block">
-          <div className="container service-intro">
-            <Reveal><p className="service-detail-copy service-intro-copy">{service.detail}</p></Reveal>
-            <Reveal delay={80}>
-              <div className="service-intro-card">
-                <h2>At a glance</h2>
-                <ul className="service-highlights">
-                  {service.highlights.map((h) => (
-                    <li key={h}>{h}</li>
+          <div className="container service-detail-layout">
+            <div className="service-detail-main">
+              <Reveal>
+                <div>
+                  {[service.detail, ...(service.detailMore || [])].map((p) => (
+                    <p key={p} className="service-detail-copy">{p}</p>
+                  ))}
+                </div>
+              </Reveal>
+              <Reveal delay={80}>
+                <div className="service-intro-card">
+                  <h2>At a glance</h2>
+                  <ul className="service-highlights">
+                    {service.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </div>
+            <Reveal delay={100}>
+              <aside className="service-detail-aside service-detail-aside-compact">
+                <h3>Other services</h3>
+                <ul className="service-detail-list">
+                  {otherServices.map((s) => (
+                    <li key={s.slug}>
+                      <Link to={`/services/${s.slug}`}>{s.title}</Link>
+                    </li>
                   ))}
                 </ul>
-              </div>
+                <RelatedLinks serviceSlug={service.slug} />
+              </aside>
             </Reveal>
           </div>
         </section>
@@ -297,29 +317,6 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {featured && (
-        <section className="block tint">
-          <div className="container">
-            <Reveal><h2 className="section-heading">Keep exploring</h2></Reveal>
-            <div className="service-explore">
-              <div>
-                <h3>Other services</h3>
-                <ul className="service-detail-list">
-                  {otherServices.map((s) => (
-                    <li key={s.slug}>
-                      <Link to={`/services/${s.slug}`}>{s.title}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <RelatedLinks serviceSlug={service.slug} />
-            </div>
-            <p className="service-detail-areas" style={{ marginTop: 24 }}>
-              Serving {COMPANY.serviceAreas.join(', ')}.
-            </p>
-          </div>
-        </section>
-      )}
 
       {isWineCellars && (
         <section className="block tint">
