@@ -59,6 +59,9 @@ export default function ServiceDetail() {
     : isWineCellars ? WINE_CUSTOM_NOTE
     : isCommercialGlazing ? PARTITION_CUSTOM_NOTE
     : isSkylights ? SKYLIGHT_CUSTOM_NOTE
+    : isMirrors ? MIRROR_CUSTOM_NOTE
+    : isWindow ? WINDOW_CUSTOM_NOTE
+    : isCustomGlass ? CUSTOM_GLASS_NOTE
     : null;
 
   return (
@@ -380,6 +383,106 @@ export default function ServiceDetail() {
         </section>
       )}
 
+      {isMirrors && (
+        <section className="block tint">
+          <div className="container">
+            <Reveal>
+              <h2 className="section-heading">Typical Mirror Finishes</h2>
+              <p className="section-subheading">
+                Three popular finishes cover most spaces. Each is custom-cut and fabricated to fit
+                your exact room — these are a starting point for the conversation, not a fixed menu.
+              </p>
+            </Reveal>
+
+            <div className="shower-design-grid">
+              {MIRROR_DESIGNS.map((d, i) => (
+                <Reveal key={d.number} delay={i * 60}>
+                  <Link to={`/services/mirrors/${d.slug}`} className="shower-design-card card-link">
+                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — mirror installation`} loading="lazy" />
+                    <div className="shower-design-card-body">
+                      <h3>{d.number}. {d.title}</h3>
+                      <p className="shower-design-subtitle">{d.subtitle}</p>
+                      <p>{d.blurb}</p>
+                      <p className="card-link-cta">See the full design details &rarr;</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={100}>
+              <p className="spec-note" style={{ maxWidth: 720 }}>
+                Where a mirror installation incorporates related glass hardware, available styles and
+                finishes are shown in our{' '}
+                <Link to="/hardware-finishes">Hardware &amp; Finishes</Link> section.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {isWindow && (
+        <section className="block tint">
+          <div className="container">
+            <Reveal>
+              <h2 className="section-heading">Window Replacement or Window Film?</h2>
+              <p className="section-subheading">
+                Two different services for two different problems — a failed window system, or existing
+                glass that needs to perform differently. Not sure which one fits? Reach out and we'll help
+                you figure it out.
+              </p>
+            </Reveal>
+
+            <div className="shower-design-grid">
+              {WINDOW_DESIGNS.map((d, i) => (
+                <Reveal key={d.number} delay={i * 60}>
+                  <Link to={`/services/window-replacement-film/${d.slug}`} className="shower-design-card card-link">
+                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — before and after`} loading="lazy" />
+                    <div className="shower-design-card-body">
+                      <h3>{d.number}. {d.title}</h3>
+                      <p className="shower-design-subtitle">{d.subtitle}</p>
+                      <p>{d.blurb}</p>
+                      <p className="card-link-cta">See the full details &rarr;</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {isCustomGlass && (
+        <section className="block tint">
+          <div className="container">
+            <Reveal>
+              <h2 className="section-heading">Custom Glass Categories</h2>
+              <p className="section-subheading">
+                Six of the custom requests we see most often. Each is fully custom-measured and
+                fabricated around your project — these are a starting point for the conversation,
+                not a fixed menu.
+              </p>
+            </Reveal>
+
+            <div className="shower-design-grid">
+              {CUSTOM_GLASS_DESIGNS.map((d, i) => (
+                <Reveal key={d.number} delay={i * 60}>
+                  <Link to={`/services/custom-glass-solutions/${d.slug}`} className="shower-design-card card-link">
+                    <img src={d.image} alt={`${d.title} (${d.subtitle})`} loading="lazy" />
+                    <div className="shower-design-card-body">
+                      <h3>{d.number}. {d.title}</h3>
+                      <p className="shower-design-subtitle">{d.subtitle}</p>
+                      <p>{d.blurb}</p>
+                      <p className="card-link-cta">See the full details &rarr;</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {galleryPhotos.length > 0 && (
         <section className="block">
           <div className="container">
@@ -475,45 +578,7 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {isMirrors && (
-        <section className="block tint">
-          <div className="container">
-            <Reveal>
-              <h2 className="section-heading">Typical Mirror Finishes</h2>
-              <p className="section-subheading">
-                Three popular finishes cover most spaces. Each is custom-cut and fabricated to fit
-                your exact room — these are a starting point for the conversation, not a fixed menu.
-              </p>
-            </Reveal>
-
-            <div className="shower-design-grid">
-              {MIRROR_DESIGNS.map((d, i) => (
-                <Reveal key={d.number} delay={i * 60}>
-                  <Link to={`/services/mirrors/${d.slug}`} className="shower-design-card card-link">
-                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — mirror installation`} loading="lazy" />
-                    <div className="shower-design-card-body">
-                      <h3>{d.number}. {d.title}</h3>
-                      <p className="shower-design-subtitle">{d.subtitle}</p>
-                      <p>{d.blurb}</p>
-                      <p className="card-link-cta">See the full design details &rarr;</p>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal delay={100}>
-              <p className="spec-note" style={{ maxWidth: 720 }}>
-                Where a mirror installation incorporates related glass hardware, available styles and
-                finishes are shown in our{' '}
-                <Link to="/hardware-finishes">Hardware &amp; Finishes</Link> section.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {isMirrors && (
+      {isMirrors && !featured && (
         <section className="block" style={{ textAlign: 'center' }}>
           <div className="container">
             <h2 className="section-heading">{MIRROR_CUSTOM_NOTE.heading}</h2>
@@ -525,38 +590,7 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {isWindow && (
-        <section className="block tint">
-          <div className="container">
-            <Reveal>
-              <h2 className="section-heading">Window Replacement or Window Film?</h2>
-              <p className="section-subheading">
-                Two different services for two different problems — a failed window system, or existing
-                glass that needs to perform differently. Not sure which one fits? Reach out and we'll help
-                you figure it out.
-              </p>
-            </Reveal>
-
-            <div className="shower-design-grid">
-              {WINDOW_DESIGNS.map((d, i) => (
-                <Reveal key={d.number} delay={i * 60}>
-                  <Link to={`/services/window-replacement-film/${d.slug}`} className="shower-design-card card-link">
-                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — before and after`} loading="lazy" />
-                    <div className="shower-design-card-body">
-                      <h3>{d.number}. {d.title}</h3>
-                      <p className="shower-design-subtitle">{d.subtitle}</p>
-                      <p>{d.blurb}</p>
-                      <p className="card-link-cta">See the full details &rarr;</p>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {isWindow && (
+      {isWindow && !featured && (
         <section className="block" style={{ textAlign: 'center' }}>
           <div className="container">
             <h2 className="section-heading">{WINDOW_CUSTOM_NOTE.heading}</h2>
@@ -580,38 +614,7 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {isCustomGlass && (
-        <section className="block tint">
-          <div className="container">
-            <Reveal>
-              <h2 className="section-heading">Custom Glass Categories</h2>
-              <p className="section-subheading">
-                Six of the custom requests we see most often. Each is fully custom-measured and
-                fabricated around your project — these are a starting point for the conversation,
-                not a fixed menu.
-              </p>
-            </Reveal>
-
-            <div className="shower-design-grid">
-              {CUSTOM_GLASS_DESIGNS.map((d, i) => (
-                <Reveal key={d.number} delay={i * 60}>
-                  <Link to={`/services/custom-glass-solutions/${d.slug}`} className="shower-design-card card-link">
-                    <img src={d.image} alt={`${d.title} (${d.subtitle})`} loading="lazy" />
-                    <div className="shower-design-card-body">
-                      <h3>{d.number}. {d.title}</h3>
-                      <p className="shower-design-subtitle">{d.subtitle}</p>
-                      <p>{d.blurb}</p>
-                      <p className="card-link-cta">See the full details &rarr;</p>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {isCustomGlass && (
+      {isCustomGlass && !featured && (
         <section className="block" style={{ textAlign: 'center' }}>
           <div className="container">
             <h2 className="section-heading">{CUSTOM_GLASS_NOTE.heading}</h2>

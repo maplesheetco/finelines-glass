@@ -484,6 +484,32 @@ export const SERVICES = [
   {
     title: 'Mirrors',
     slug: 'mirrors',
+    // Search listing and page heading (see seo.js), naming the service and
+    // where we work, like the railings, shower and wine cellar pages.
+    seoTitle: 'Custom Mirrors in Vancouver & Lower Mainland | Finelines Glass',
+    seoDescription: 'Custom-cut clear, gray and bronze mirrors for bathrooms, vanities, home gyms, closets and feature walls, measured and installed across Greater Vancouver & the Fraser Valley.',
+    heading: 'Custom Mirrors: Vanities, Gyms & Feature Walls',
+    faqHeading: 'Mirror Questions',
+    // Schema.org Service name for the page (seo.js getServiceStructuredData).
+    serviceType: 'Custom mirror installation',
+    catalogName: 'Mirror finishes',
+    // Extra intro paragraphs under `detail`. Drawn only from facts already on
+    // the site (the three mirror design pages and the Laurier St. and West
+    // Cordova jobs).
+    detailMore: [
+      'Most of our mirror work is custom-cut to the space rather than an off-the-shelf size. Clear mirror is the bright, highly reflective choice for bathrooms, vanities and gyms; gray mirror gives a softer, smoked reflection for bars, dining areas and powder rooms; and bronze mirror adds warmth next to stone, wood and warm lighting in hospitality and high-end interiors.',
+      'Before anything is fabricated we take field measurements and look at what surrounds the mirror: corners, cabinetry, countertops, backsplashes, trim, lighting, faucets, outlets and switches. Cutouts are planned for those, and on multi-panel walls the joint lines are worked out ahead of time so the finished wall has clean, consistent seams.',
+      'On Laurier Street in Vancouver we installed custom-shaped vanity mirrors in several bathrooms and a full-wall mirror in a home gym, and on West Cordova a walk-in closet feature mirror and a vanity mirror. We also work with designers, architects and contractors, from the drawings and scope of work, on feature walls, lobbies, restaurants and other commercial interiors.',
+    ],
+    // Photo slideshow beside the heading (components/PhotoSlideshow.jsx):
+    // West Cordova and Laurier St. jobs, both in Vancouver.
+    heroSlides: [
+      { src: 'project-23', position: 'center 45%' },  // West Cordova vanity mirror
+      { src: 'project-149', position: 'center 50%' }, // Laurier St. home gym full-wall mirror
+      { src: 'project-153', position: 'center 40%' }, // Laurier St. custom shaped vanity mirrors
+      { src: 'project-22', position: 'center 40%' },  // West Cordova walk-in closet feature mirror
+      { src: 'project-150', position: 'center 40%' }, // Laurier St. oval mirror
+    ],
     blurb: 'Custom-cut mirrors for bathrooms, gyms, dance studios, and feature walls, precisely fitted on site.',
     icon: 'mirror',
     // Service card background: 800px copy of project-23 (backlit vanity mirror).
@@ -491,15 +517,49 @@ export const SERVICES = [
     cardImagePosition: 'center 40%',
     detail: 'Custom-cut mirrors are measured and installed on site, whether that’s a single vanity mirror, a full feature wall, or a dance studio or gym wall system. We work with beveled, frameless, and LED-backlit options, and can cut around outlets, sconces, or trim as needed.',
     highlights: [
-      'Vanity, feature-wall, and full studio/gym installations',
+      'Clear, gray and bronze mirror, custom-cut to your space',
+      'Vanity, feature-wall, closet and full studio/gym installations',
+      'Custom shapes, plus cutouts for outlets, sconces and trim',
       'Beveled, frameless, and LED-backlit options',
-      'Cut on site to fit around outlets, sconces, and trim',
       'Safety backing applied where required',
     ],
+    // Photo grid on the service page: the mirrors from the Laurier St. and
+    // West Cordova jobs, each photo linking to its job on /projects.
+    gallery: {
+      collection: ['Laurier St. Vancouver', 'West Cordova - Vancouver'],
+      heading: "Mirrors We've Installed",
+      intro: 'Custom-shaped vanity mirrors, an oval mirror and a full-wall home gym mirror on Laurier Street in Vancouver, and a walk-in closet feature mirror and vanity mirror on West Cordova.',
+      photos: ['project-149', 'project-153', 'project-147', 'project-150', 'project-157', 'project-155', 'project-23', 'project-22'],
+      allLabel: ['Laurier St. photos', 'West Cordova photos'],
+    },
   },
   {
     title: 'Window Replacement & Window Film Application',
     slug: 'window-replacement-film',
+    // Search listing and page heading (see seo.js).
+    seoTitle: 'Window Replacement & Window Film in Vancouver | Finelines Glass',
+    seoDescription: 'Replacement for broken, fogged or failed windows, and LLumar® solar-control, glare and privacy window film for homes and businesses across Greater Vancouver & the Fraser Valley.',
+    heading: 'Window Replacement & Window Film',
+    faqHeading: 'Window & Window Film Questions',
+    // Schema.org Service name for the page (seo.js getServiceStructuredData).
+    serviceType: 'Window replacement and window film installation',
+    catalogName: 'Window services',
+    // Extra intro paragraphs under `detail`. Drawn only from facts already on
+    // the site (the two window design pages and the Lions Bay and Coquitlam jobs).
+    detailMore: [
+      'Windows are replaced for broken or damaged glass, fogged or failed sealed units, or older windows that have deteriorated. We review the existing window, opening and measurements with you and your contractor, then coordinate the glass and window configuration, from clear, tinted or coated glass and insulating units to the window style and frame finish, so the new window matches the approved design.',
+      'Window film changes how existing glass performs without replacing the window. We use LLumar® film products, with solar-control, heat-reduction, glare-reduction, privacy, tinted and decorative options, applied to the inside or outside of the glass depending on the film, the glazing and the site. Surface preparation, careful placement and clean edges are what make film look right.',
+      'In Lions Bay we applied window film as part of a skylight replacement, and in Coquitlam we installed the glass and windows for a storefront unit. We work with homeowners, designers, contractors and property managers on single windows, multiple-window projects and commercial buildings, including offices, retail spaces and storefronts.',
+    ],
+    // Photo slideshow beside the heading (components/PhotoSlideshow.jsx):
+    // Coquitlam storefront windows and the Lions Bay window film job.
+    heroSlides: [
+      { src: 'project-32', position: 'center 50%' }, // Coquitlam storefront window close-up
+      { src: 'project-28', position: 'center 45%' }, // Lions Bay window film application
+      { src: 'project-34', position: 'center 50%' }, // Coquitlam storefront corner
+      { src: 'project-29', position: 'center 45%' }, // Lions Bay window film detail
+      { src: 'project-35', position: 'center 50%' }, // Coquitlam window corner detail
+    ],
     blurb: 'Replacing damaged, fogged, or aging windows, or applying solar-control window film to your existing glass — two different ways to solve two different window problems.',
     icon: 'film',
     // Service card background: 800px copy of project-32 (Coquitlam window installation).
@@ -512,6 +572,15 @@ export const SERVICES = [
       'Residential and commercial, including storefronts',
       'We help you work out which of the two actually fits your problem',
     ],
+    // Photo grid on the service page: the Lions Bay window film and the
+    // Coquitlam storefront windows, each photo linking to its job on /projects.
+    gallery: {
+      collection: ['Lions Bay', 'Coquitlam Storefront'],
+      heading: 'Window & Film Work',
+      intro: 'Window film applied from the inside in Lions Bay, and the glass and windows for a storefront unit in Coquitlam.',
+      photos: ['project-28', 'project-29', 'project-31', 'project-32', 'project-33', 'project-34', 'project-35'],
+      allLabel: ['Lions Bay photos', 'Coquitlam storefront photos'],
+    },
   },
   {
     title: 'Skylights (New or Replacement)',
@@ -567,6 +636,31 @@ export const SERVICES = [
   {
     title: 'Custom Glass Solutions',
     slug: 'custom-glass-solutions',
+    // Search listing and page heading (see seo.js).
+    seoTitle: 'Custom Glass & Backsplashes in Vancouver | Finelines Glass',
+    seoDescription: 'Custom glass and mirror backsplashes, custom-painted glass, glass shelving, tabletops, cabinet inserts, interior glass doors and one-off pieces, installed across Greater Vancouver.',
+    heading: 'Custom Glass: Backsplashes, Shelving, Doors & More',
+    faqHeading: 'Custom Glass Questions',
+    // Schema.org Service name for the page (seo.js getServiceStructuredData).
+    serviceType: 'Custom glass fabrication and installation',
+    catalogName: 'Custom glass categories',
+    // Extra intro paragraphs under `detail`. Drawn only from facts already on
+    // the site (the six custom glass pages, the backsplash article and the
+    // Marine Drive, West Cordova and Glass Doors & Custom Glass photos), plus
+    // custom-painted glass backsplashes (Lino, 2026-11-25).
+    detailMore: [
+      'Kitchen backsplashes are one of the most common requests: clear or tinted glass, mirror backsplash panels, and custom-painted glass in a colour chosen for the room. They give a smooth finish with fewer grout lines, and we plan the cutouts for outlets and switches and the conditions near the cooktop before anything is cut.',
+      'Other custom work includes glass shelving for bars, niches and displays, tabletops and protective tops, cabinet glass inserts, glass wardrobe doors, frameless and black-framed interior glass doors, textured art-glass panels, antique mirror feature walls and glass privacy partitions for commercial washrooms. Glass can be clear, low-iron, tinted, textured, frosted, laminated or mirror, depending on what the piece needs to do.',
+      'On Marine Drive in Vancouver we installed glass shelving across a backlit onyx bar wall, and on West Cordova glass wardrobe doors in a walk-in closet. For one-off pieces, a sketch with rough dimensions and a few photos of the space is enough to start, and we coordinate with your cabinetmaker, designer or contractor so the glass fits the rest of the work.',
+    ],
+    // Photo slideshow beside the heading (components/PhotoSlideshow.jsx).
+    heroSlides: [
+      { src: 'project-84', position: 'center 45%' }, // textured art glass panel, ocean view
+      { src: 'project-25', position: 'center 45%' }, // Marine Drive glass shelving, backlit onyx bar
+      { src: 'project-20', position: 'center 50%' }, // West Cordova glass wardrobe doors
+      { src: 'project-79', position: 'center 50%' }, // glass room enclosure with double doors
+      { src: 'project-81', position: 'center 50%' }, // black-framed grid glass door
+    ],
     blurb: "Have something specific in mind? If it's glass, there's a good chance we've already built something like it.",
     icon: 'custom',
     // Service card background: 800px copy of project-84 (textured art glass panel, ocean view).
@@ -574,11 +668,22 @@ export const SERVICES = [
     cardImagePosition: 'center 40%',
     detail: "Not every job fits neatly into a category — tabletops, cabinet inserts, room dividers, glass shelving, and one-off architectural pieces all come through as custom requests. If you have something specific in mind, the best next step is usually just to describe it and we'll tell you if (and how) it's doable.",
     highlights: [
+      'Glass, mirror and custom-painted glass backsplashes',
       'Tabletops, shelving, and cabinet glass inserts',
-      'Room dividers and interior glass partitions',
+      'Interior glass doors, room dividers and partitions',
       'One-off or architectural glass pieces',
       "Not sure if it's possible? Just ask.",
     ],
+    // Photo grid on the service page: the Glass Doors & Custom Glass photos,
+    // the Marine Drive glass shelving and the West Cordova wardrobe doors,
+    // each linking to its gallery on /projects.
+    gallery: {
+      collection: ['Glass Doors & Custom Glass', 'Marine Drive - Skybar - Vancouver', 'West Cordova - Vancouver'],
+      heading: "Custom Glass We've Installed",
+      intro: 'Textured art-glass panels, frameless, frosted and black-framed interior glass doors and a glass room enclosure, glass shelving across a backlit onyx bar on Marine Drive in Vancouver, and glass wardrobe doors on West Cordova.',
+      photos: ['project-84', 'project-85', 'project-79', 'project-78', 'project-81', 'project-80', 'project-82', 'project-83', 'project-25', 'project-14', 'project-16', 'project-20'],
+      allLabel: ['glass door & custom glass photos', 'Marine Drive photos', 'West Cordova photos'],
+    },
   },
 ];
 
@@ -1126,7 +1231,10 @@ export const FAQ_GROUPS = [
     ],
   },
   {
-    title: 'Mirrors & specialty glass',
+    title: 'Mirrors',
+    // Also shown on /services/mirrors, which carries the FAQPage schema for
+    // this group (the Services page leaves it out).
+    service: 'mirrors',
     faqs: [
       {
         q: 'Do you provide custom mirrors?',
@@ -1134,14 +1242,80 @@ export const FAQ_GROUPS = [
         link: { to: '/services/mirrors', label: 'Mirror options' },
       },
       {
-        q: 'Can you install a glass backsplash in a kitchen?',
-        a: "Yes, on request. Glass and mirror backsplashes give a smooth, easy-to-clean finish behind counters. Whether one suits your kitchen depends on the location, heat exposure near the cooktop, and the mounting method, so we'll go over that with you first.",
-        link: { to: '/services/custom-glass-solutions', label: 'Custom glass solutions' },
+        q: 'Should I choose clear, gray or bronze mirror?',
+        a: 'Clear mirror is bright and highly reflective, the usual choice for bathrooms, vanities and gyms. Gray mirror gives a softer, smoked reflection that suits bars, dining areas and powder rooms. Bronze mirror is warmer and works well with stone, wood and warm lighting. The right one depends on the room, its lighting and the surrounding finishes.',
+        link: { to: '/services/mirrors/clear', label: 'See clear mirror' },
       },
       {
-        q: 'Do you install interior glass partitions?',
-        a: 'Yes. Glass partitions define offices, meeting rooms, and some residential spaces while keeping them open and bright. Clear, frosted, or patterned glass can be used depending on privacy needs, layout, door operation, and mounting conditions.',
+        q: 'Can you make custom-shaped mirrors and cut around outlets?',
+        a: 'Yes. Most of our mirrors are custom-cut, including shaped vanity mirrors like the ones we installed on Laurier Street in Vancouver. Cutouts for outlets, switches, lighting, faucets and mounting hardware are measured on site and planned before fabrication.',
+        link: { to: '/projects#laurier-st-vancouver', label: 'See the Laurier St. mirrors' },
+      },
+      {
+        q: 'Do you install gym and dance studio mirrors?',
+        a: 'Yes, for home gyms, fitness studios and dance studios. Large wall mirrors are laid out around equipment, outlets and wall conditions, with the panel joints planned ahead so the wall reads as one clean surface.',
+      },
+      {
+        q: 'Do you work with designers and contractors on mirror walls?',
+        a: 'Yes. For feature walls, lobbies, restaurants and other designed spaces we work from the drawings and scope of work and coordinate the panel layout, joints, lighting, millwork and electrical with the designer and contractor.',
+        link: { to: '/services/custom-glass-solutions/antique-mirror-wall-designs', label: 'Antique mirror feature walls' },
+      },
+    ],
+  },
+  {
+    title: 'Windows & window film',
+    // Also shown on /services/window-replacement-film, which carries the
+    // FAQPage schema for this group (the Services page leaves it out).
+    service: 'window-replacement-film',
+    faqs: [
+      {
+        q: 'Can you replace a broken or fogged window?',
+        a: 'Yes. We replace broken or damaged glass, fogged or failed sealed units and older windows that have deteriorated, for homes and commercial buildings. We review the existing window and opening, take measurements and coordinate the replacement with you and your contractor.',
+        link: { to: '/services/window-replacement-film/window-replacement', label: 'Window replacement' },
+      },
+      {
+        q: 'Do I need a new window or just window film?',
+        a: "If the glass is broken or fogged, or the frame has failed, that's a replacement. If the glass is fine but sun, glare or privacy is the problem, window film is usually the faster and less invasive fix. Tell us what's going on and we'll point you to the right one.",
+      },
+      {
+        q: 'What window film do you use?',
+        a: 'We use LLumar® window film products. The film series depends on what you want to achieve, such as solar control, heat or glare reduction, privacy or a decorative look, and on the existing glass and whether the film goes on the inside or outside.',
+        link: { to: '/services/window-replacement-film/window-film-application', label: 'Window film application' },
+      },
+      {
+        q: 'Can window film add privacy to an office or storefront?',
+        a: 'Yes. Privacy, decorative and tinted films can be used on offices, retail spaces, restaurants, storefronts and homes. We review the glass and the look you want before recommending a film.',
+      },
+    ],
+  },
+  {
+    title: 'Custom glass & backsplashes',
+    // Also shown on /services/custom-glass-solutions, which carries the
+    // FAQPage schema for this group (the Services page leaves it out).
+    service: 'custom-glass-solutions',
+    faqs: [
+      {
+        q: 'Can you install a glass backsplash in a kitchen?',
+        a: "Yes, on request. Glass, mirror and custom-painted glass backsplashes give a smooth, easy-to-clean finish behind counters. Whether one suits your kitchen depends on the location, heat exposure near the cooktop, and the mounting method, so we'll go over that with you first.",
+      },
+      {
+        q: 'Do you offer custom-painted glass?',
+        a: 'Yes. Custom-painted glass is usually installed as a kitchen or bathroom backsplash, in a colour chosen to suit the cabinetry and counters. We measure once the counters and cabinets are in, and plan cutouts for outlets and switches before the glass is made.',
+      },
+      {
+        q: 'Do you make glass shelves, tabletops and cabinet inserts?',
+        a: 'Yes. Glass shelving for bars, niches and displays, tabletops and protective tops for furniture, and glass inserts for kitchen, bar and built-in cabinets are all custom-cut. Thickness, edge finish and supports are chosen for the size of the piece and how it will be used.',
+        link: { to: '/services/custom-glass-solutions/glass-shelving', label: 'Glass shelving' },
+      },
+      {
+        q: 'Do you install interior glass partitions and doors?',
+        a: 'Yes. Glass partitions and doors define offices, meeting rooms, closets and other spaces while keeping them open and bright. Clear, frosted, or patterned glass can be used depending on privacy needs, layout, door operation, and mounting conditions.',
         link: { to: '/services/commercial-glazing-office-partitions', label: 'Office partition options' },
+      },
+      {
+        q: 'What do you need to quote a custom glass piece?',
+        a: 'A sketch with rough dimensions, a few photos of the space and a note on what the glass needs to do is enough to start. If a cabinetmaker, designer or contractor is involved, we coordinate with them so the glass fits the rest of the work.',
+        link: { to: '/services/custom-glass-solutions/custom-requests', label: 'Custom requests' },
       },
     ],
   },
