@@ -691,8 +691,8 @@ export const ARTICLES = [
   {
     slug: 'glass-office-partitions',
     title: 'Glass Office Partitions: Creating Bright, Flexible Workspaces',
-    seoTitle: 'Glass Office Partitions: Bright, Flexible Workspaces | Finelines Glass',
-    metaDescription: 'How interior glass office partitions bring light into the workplace, define meeting rooms and offices, and what to plan for privacy, hardware, acoustics and coordination.',
+    seoTitle: 'Glass Office Partitions: Privacy, Acoustics & Design Guide',
+    metaDescription: 'Planning glass office partitions? How glass walls bring light into an office and define meeting rooms, plus what to decide on privacy glass, doors, hardware and acoustics.',
     keywords: ['glass office partitions', 'office glass partitions Vancouver', 'glass meeting room', 'black framed glass partitions', 'privacy glass office', 'commercial glass installation Lower Mainland'],
     publishDate: 'November 9, 2026',
     publishAt: '2026-11-09T00:00:00-08:00',

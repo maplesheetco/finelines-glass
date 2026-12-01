@@ -29,24 +29,36 @@ export default function ServiceDetail() {
   // FAQ groups tied to this service (FAQ_GROUPS[].service); their FAQPage
   // schema is added to the page head at build time by seo.js.
   const faqs = FAQ_GROUPS.filter((g) => g.service === slug).flatMap((g) => g.faqs);
-  // Photo grid from one PROJECTS collection (SERVICES[].gallery): either a
-  // hand-picked list of photos or every Nth one, about a dozen, linking to the
-  // full gallery. Collections mix jobs from several cities, so photos are
-  // never labelled with a city.
+  // Photo grid from one or more PROJECTS entries (SERVICES[].gallery;
+  // `collection` is a name or a list of names): either a hand-picked list of
+  // photos or every Nth one, about a dozen, each linking to its gallery on
+  // /projects. Collections mix jobs from several cities, so photos are never
+  // labelled with a city.
   const gallery = service.gallery;
-  const galleryCollection = gallery ? PROJECTS.find((p) => p.name === gallery.collection) : null;
-  const galleryPhotos = !galleryCollection
+  const galleryCollections = gallery
+    ? [].concat(gallery.collection).map((name) => PROJECTS.find((p) => p.name === name)).filter(Boolean)
+    : [];
+  const galleryPhotos = galleryCollections.length === 0
     ? []
     : gallery.photos
       ? gallery.photos
-        .map((name) => galleryCollection.photos.find((ph) => ph.src === `/images/${name}.webp`))
+        .map((name) => {
+          const project = galleryCollections.find((c) => c.photos.some((ph) => ph.src === `/images/${name}.webp`));
+          return project && { project, photo: project.photos.find((ph) => ph.src === `/images/${name}.webp`) };
+        })
         .filter(Boolean)
-      : galleryCollection.photos.filter((_, i) => i % (gallery.every || 4) === 0).slice(0, 12);
+      : galleryCollections[0].photos
+        .filter((_, i) => i % (gallery.every || 4) === 0)
+        .slice(0, 12)
+        .map((photo) => ({ project: galleryCollections[0], photo }));
+  const galleryAllLabels = gallery ? [].concat(gallery.allLabel) : [];
   // "Unusual layout" call to action, shown right after the photos on pages
   // with a photo hero.
   const customNote = isShowerEnclosures ? SHOWER_CUSTOM_LAYOUT
     : isGlassRailings ? RAILING_CUSTOM_NOTE
     : isWineCellars ? WINE_CUSTOM_NOTE
+    : isCommercialGlazing ? PARTITION_CUSTOM_NOTE
+    : isSkylights ? SKYLIGHT_CUSTOM_NOTE
     : null;
 
   return (
@@ -298,6 +310,76 @@ export default function ServiceDetail() {
         </section>
       )}
 
+      {isCommercialGlazing && (
+        <section className="block tint">
+          <div className="container">
+            <Reveal>
+              <h2 className="section-heading">Typical Commercial Glazing & Partition Systems</h2>
+              <p className="section-subheading">
+                Three proven systems cover most commercial and office projects. Each is engineered
+                and fabricated around your building and scope of work — these are a starting point
+                for the conversation, not a fixed menu.
+              </p>
+            </Reveal>
+
+            <div className="shower-design-grid">
+              {PARTITION_DESIGNS.map((d, i) => (
+                <Reveal key={d.number} delay={i * 60}>
+                  <Link to={`/services/commercial-glazing-office-partitions/${d.slug}`} className="shower-design-card card-link">
+                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — commercial glazing installation`} loading="lazy" />
+                    <div className="shower-design-card-body">
+                      <h3>{d.number}. {d.title}</h3>
+                      <p className="shower-design-subtitle">{d.subtitle}</p>
+                      <p>{d.blurb}</p>
+                      <p className="card-link-cta">See the full design details &rarr;</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal delay={100}>
+              <p className="spec-note" style={{ maxWidth: 720 }}>
+                Hardware and finish options for these systems — chrome, matte black, brushed nickel,
+                brushed gold/brass, and more — are shown in our{' '}
+                <Link to="/hardware-finishes">Hardware &amp; Finishes</Link> section.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {isSkylights && (
+        <section className="block tint">
+          <div className="container">
+            <Reveal>
+              <h2 className="section-heading">New Installation or Replacement?</h2>
+              <p className="section-subheading">
+                Two different services for two different situations — a first skylight going into a
+                space, or an existing one that's fogged, leaking, or failed. Not sure which one fits?
+                Reach out and we'll help you figure it out.
+              </p>
+            </Reveal>
+
+            <div className="shower-design-grid">
+              {SKYLIGHT_DESIGNS.map((d, i) => (
+                <Reveal key={d.number} delay={i * 60}>
+                  <Link to={`/services/skylights/${d.slug}`} className="shower-design-card card-link">
+                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — before and after`} loading="lazy" />
+                    <div className="shower-design-card-body">
+                      <h3>{d.number}. {d.title}</h3>
+                      <p className="shower-design-subtitle">{d.subtitle}</p>
+                      <p>{d.blurb}</p>
+                      <p className="card-link-cta">See the full details &rarr;</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {galleryPhotos.length > 0 && (
         <section className="block">
           <div className="container">
@@ -306,9 +388,9 @@ export default function ServiceDetail() {
               <p className="section-subheading">{gallery.intro}</p>
             </Reveal>
             <div className="project-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
-              {galleryPhotos.map((photo, i) => (
+              {galleryPhotos.map(({ project, photo }, i) => (
                 <Reveal key={photo.src} delay={(i % 3) * 90}>
-                  <Link className="project-card" to={`/projects#${projectAnchor(galleryCollection.name)}`}>
+                  <Link className="project-card" to={`/projects#${projectAnchor(project.name)}`}>
                     <div className="project-card-image-wrap">
                       <img src={photo.src} alt={photo.label} loading="lazy" />
                     </div>
@@ -319,9 +401,14 @@ export default function ServiceDetail() {
             </div>
             <Reveal>
               <p style={{ marginTop: 24 }}>
-                <Link to={`/projects#${projectAnchor(galleryCollection.name)}`}>
-                  See all {galleryCollection.photos.length} {gallery.allLabel} &rarr;
-                </Link>
+                {galleryCollections.map((c, i) => (
+                  <React.Fragment key={c.name}>
+                    {i > 0 && <span aria-hidden="true"> &middot; </span>}
+                    <Link to={`/projects#${projectAnchor(c.name)}`}>
+                      See all {c.photos.length} {galleryAllLabels[i] || `${c.name} photos`} &rarr;
+                    </Link>
+                  </React.Fragment>
+                ))}
               </p>
             </Reveal>
           </div>
@@ -376,46 +463,7 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {isCommercialGlazing && (
-        <section className="block tint">
-          <div className="container">
-            <Reveal>
-              <h2 className="section-heading">Typical Commercial Glazing & Partition Systems</h2>
-              <p className="section-subheading">
-                Three proven systems cover most commercial and office projects. Each is engineered
-                and fabricated around your building and scope of work — these are a starting point
-                for the conversation, not a fixed menu.
-              </p>
-            </Reveal>
-
-            <div className="shower-design-grid">
-              {PARTITION_DESIGNS.map((d, i) => (
-                <Reveal key={d.number} delay={i * 60}>
-                  <Link to={`/services/commercial-glazing-office-partitions/${d.slug}`} className="shower-design-card card-link">
-                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — commercial glazing installation`} loading="lazy" />
-                    <div className="shower-design-card-body">
-                      <h3>{d.number}. {d.title}</h3>
-                      <p className="shower-design-subtitle">{d.subtitle}</p>
-                      <p>{d.blurb}</p>
-                      <p className="card-link-cta">See the full design details &rarr;</p>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal delay={100}>
-              <p className="spec-note" style={{ maxWidth: 720 }}>
-                Hardware and finish options for these systems — chrome, matte black, brushed nickel,
-                brushed gold/brass, and more — are shown in our{' '}
-                <Link to="/hardware-finishes">Hardware &amp; Finishes</Link> section.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {isCommercialGlazing && (
+      {isCommercialGlazing && !featured && (
         <section className="block" style={{ textAlign: 'center' }}>
           <div className="container">
             <h2 className="section-heading">{PARTITION_CUSTOM_NOTE.heading}</h2>
@@ -520,38 +568,7 @@ export default function ServiceDetail() {
         </section>
       )}
 
-      {isSkylights && (
-        <section className="block tint">
-          <div className="container">
-            <Reveal>
-              <h2 className="section-heading">New Installation or Replacement?</h2>
-              <p className="section-subheading">
-                Two different services for two different situations — a first skylight going into a
-                space, or an existing one that's fogged, leaking, or failed. Not sure which one fits?
-                Reach out and we'll help you figure it out.
-              </p>
-            </Reveal>
-
-            <div className="shower-design-grid">
-              {SKYLIGHT_DESIGNS.map((d, i) => (
-                <Reveal key={d.number} delay={i * 60}>
-                  <Link to={`/services/skylights/${d.slug}`} className="shower-design-card card-link">
-                    <img src={d.image} alt={`${d.title} (${d.subtitle}) — before and after`} loading="lazy" />
-                    <div className="shower-design-card-body">
-                      <h3>{d.number}. {d.title}</h3>
-                      <p className="shower-design-subtitle">{d.subtitle}</p>
-                      <p>{d.blurb}</p>
-                      <p className="card-link-cta">See the full details &rarr;</p>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {isSkylights && (
+      {isSkylights && !featured && (
         <section className="block" style={{ textAlign: 'center' }}>
           <div className="container">
             <h2 className="section-heading">{SKYLIGHT_CUSTOM_NOTE.heading}</h2>

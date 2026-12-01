@@ -137,8 +137,8 @@ export function getPageMeta(pathname, now = new Date()) {
         const design = (DESIGNS_BY_SERVICE[slug] || []).find((d) => d.slug === designSlug);
         if (design) {
           meta = {
-            title: withBrand(design.title),
-            description: clip(design.blurb),
+            title: design.seoTitle || withBrand(design.title),
+            description: clip(design.seoDescription || design.blurb),
             image: design.image,
           };
         }
