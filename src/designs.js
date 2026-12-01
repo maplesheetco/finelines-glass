@@ -616,6 +616,9 @@ export const PARTITION_DESIGNS = [
   {
     number: 1,
     slug: 'storefront-glazing',
+    // Search listing title/description (seo.js), naming the place.
+    seoTitle: 'Commercial Storefront Glazing in Vancouver | Finelines Glass',
+    seoDescription: 'Storefront framing, entrance doors and glazing for retail, office and restaurant buildings, in anodized, bronze, matte black or custom finishes, across Greater Vancouver.',
     title: 'Commercial Storefront Glazing',
     subtitle: 'Architectural Glass, Commercial Entrances',
     image: '/images/partition-design-1-storefront.webp',
@@ -695,6 +698,9 @@ export const PARTITION_DESIGNS = [
   {
     number: 2,
     slug: 'frameless-office-partitions',
+    // Search listing title/description (seo.js), naming the place.
+    seoTitle: 'Frameless Glass Office Partitions in Vancouver | Finelines Glass',
+    seoDescription: 'Frameless glass walls and doors for private offices, meeting rooms and boardrooms that keep natural light moving, installed across Vancouver and the Lower Mainland.',
     title: 'Frameless Office Glass Partitions',
     subtitle: 'Modern Workplace Design, Architectural Glass',
     image: '/images/partition-design-2-frameless-office.webp',
@@ -764,6 +770,9 @@ export const PARTITION_DESIGNS = [
   {
     number: 3,
     slug: 'privacy-boardroom-black-framed',
+    // Search listing title/description (seo.js), naming the place.
+    seoTitle: 'Black-Framed Glass Partitions & Boardrooms | Finelines Glass',
+    seoDescription: 'Frosted and privacy glass, frameless boardroom enclosures and black-framed office glass partitions, custom-built for offices across Vancouver and the Lower Mainland.',
     title: 'Privacy Glass, Boardroom Enclosures & Black-Framed Partitions',
     subtitle: 'Commercial Architectural Glass, Custom Workplace Solutions',
     image: '/images/partition-design-3-privacy-boardroom-black-framed.webp',
@@ -1244,6 +1253,9 @@ export const SKYLIGHT_DESIGNS = [
   {
     number: 1,
     slug: 'new-skylight-installation',
+    // Search listing title/description (seo.js), naming the place.
+    seoTitle: 'New Skylight Installation in Vancouver | Finelines Glass',
+    seoDescription: 'New dome, flat and multi-panel glass skylights for homes and commercial buildings, matched to your roof and design, installed across Greater Vancouver and the Fraser Valley.',
     title: 'New Skylight Installation',
     subtitle: 'Dome & Flat Skylight Systems, Residential & Commercial',
     image: '/images/skylight-design-1-new-installation.webp',
@@ -1304,6 +1316,9 @@ export const SKYLIGHT_DESIGNS = [
   {
     number: 2,
     slug: 'skylight-replacement',
+    // Search listing title/description (seo.js), naming the place.
+    seoTitle: 'Skylight Replacement in Vancouver | Finelines Glass',
+    seoDescription: 'Fogged, leaking or damaged skylight? We replace failed sealed units and skylights, measured to your existing frame and opening, across Greater Vancouver and the Fraser Valley.',
     title: 'Skylight Replacement',
     subtitle: 'Insulated Sealed Units, Residential & Commercial',
     image: '/images/skylight-design-2-replacement.webp',

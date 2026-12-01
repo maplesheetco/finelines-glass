@@ -432,6 +432,32 @@ export const SERVICES = [
   {
     title: 'Commercial Glazing & Office Partition',
     slug: 'commercial-glazing-office-partitions',
+    // Search listing and page heading (see seo.js), naming the service and
+    // where we work, like the railings, shower and wine cellar pages.
+    seoTitle: 'Office Glass Partitions & Storefronts in Vancouver | Finelines Glass',
+    seoDescription: 'Frameless and black-framed office glass partitions, boardrooms, privacy glass and commercial storefront glazing, installed across Greater Vancouver & the Fraser Valley.',
+    heading: 'Commercial Glazing & Office Glass Partitions',
+    faqHeading: 'Commercial Glass Questions',
+    // Schema.org Service name for the page (seo.js getServiceStructuredData).
+    serviceType: 'Commercial glazing and office glass partition installation',
+    catalogName: 'Commercial glazing and partition systems',
+    // Extra intro paragraphs under `detail`. Drawn only from facts already on
+    // the site (partition design pages and the Hamilton St., Langley and
+    // Coquitlam jobs).
+    detailMore: [
+      'Office partitions can create private offices, meeting rooms, boardrooms, reception areas and collaborative spaces. Frameless systems use large clear panels with minimal visible framing, black-framed partitions give a stronger contemporary look, and frosted, tinted, textured, decorative or laminated glass adds privacy where a room needs it.',
+      'Storefront work covers framing, entrance doors and glazing for retail spaces, offices, restaurants and showrooms, with anodized, bronze, matte black or custom-colour finishes. We work with several suppliers, so the system and finish are chosen to suit the project\'s specifications rather than one product for every building.',
+      'Commercial glass is one part of a larger build. We work from the drawings, specifications and scope of work, and coordinate with the designer, architect, contractor and other trades, from ceilings, flooring and electrical to access control, so the glass fits the construction sequence and the finished space.',
+    ],
+    // Photo slideshow beside the heading (components/PhotoSlideshow.jsx):
+    // Hamilton St. office partition, Langley and Coquitlam storefronts.
+    heroSlides: [
+      { src: 'project-159', position: 'center 50%' }, // frameless glass office partition & swing door
+      { src: 'project-136', position: 'center 50%' }, // Langley storefront, frameless hydraulic doors
+      { src: 'project-161', position: 'center 50%' }, // glass office partition, corner view
+      { src: 'project-138', position: 'center 50%' }, // Langley storefront, sidelites & transom
+      { src: 'project-31', position: 'center 55%' },  // Coquitlam storefront unit
+    ],
     blurb: 'Framed and frameless glass partitions and commercial storefront glazing that keep offices bright and open while still defining separate spaces.',
     icon: 'partition',
     // Service card background: 800px copy of project-136 (Langley storefront, frameless hydraulic doors).
@@ -444,14 +470,15 @@ export const SERVICES = [
       'Commercial storefront and entry glazing',
       'Sliding and swing glass doors integrated into the partition',
     ],
-    // Photo grid on the service page: the Hamilton St. office partition job,
-    // linking to its full gallery on /projects.
+    // Photo grid on the service page: the Hamilton St. office partition job
+    // and the Langley and Coquitlam storefronts, each photo linking to its
+    // job on /projects.
     gallery: {
-      collection: 'Hamilton St. Vancouver',
-      heading: 'Recent Office Partition: Hamilton St., Vancouver',
-      intro: 'A frameless clear glass partition and glass swing door enclosing an office in a timber-beam loft, keeping the room bright from the street-side windows.',
-      every: 1,
-      allLabel: 'Hamilton St. photos',
+      collection: ['Hamilton St. Vancouver', 'Langley Storefront', 'Coquitlam Storefront'],
+      heading: "Commercial Glass We've Installed",
+      intro: 'A frameless glass office partition and swing door in a timber-beam loft on Hamilton Street in Vancouver, a Langley storefront with frameless glass doors on hydraulic floor closers, and a Coquitlam storefront glass and window installation.',
+      photos: ['project-159', 'project-160', 'project-161', 'project-162', 'project-136', 'project-137', 'project-138', 'project-139', 'project-31', 'project-33', 'project-34', 'project-35'],
+      allLabel: ['Hamilton St. photos', 'Langley storefront photos', 'Coquitlam storefront photos'],
     },
   },
   {
@@ -489,6 +516,41 @@ export const SERVICES = [
   {
     title: 'Skylights (New or Replacement)',
     slug: 'skylights',
+    // Search listing and page heading (see seo.js). Searches are mostly for
+    // skylight replacement, so the title leads with it.
+    seoTitle: 'Skylight Replacement & Installation in Vancouver | Finelines Glass',
+    seoDescription: 'Skylight replacement for fogged, leaking or failed units, and new flat, sloped and multi-panel glass skylights, installed across Greater Vancouver & the Fraser Valley.',
+    heading: 'Skylights: Replacement & New Installation',
+    faqHeading: 'Skylight Questions',
+    // Schema.org Service name for the page (seo.js getServiceStructuredData).
+    serviceType: 'Skylight replacement and installation',
+    catalogName: 'Skylight services',
+    // Extra intro paragraphs under `detail`. Drawn only from facts already on
+    // the site (the two skylight design pages).
+    detailMore: [
+      'Skylights are replaced for many reasons: age, a failed insulated sealed unit, condensation or fogging between the panes, damaged glass, water-related concerns or a change to the building design. We review the existing skylight and frame, measure the opening, glazing pocket and edge conditions, and coordinate the replacement before anything is fabricated or ordered.',
+      'For new skylights, dome and flat systems cover most projects, and flat systems can use several glass panels for a larger opening. The right system depends on the approved design, the opening, the roof configuration and the look you want. We work with several suppliers, so we choose the system that suits the project rather than one product for every roof.',
+      'Skylights sit in an exposed, safety-sensitive part of a building, so building-code, safety glazing, structural, roofing and permit requirements can apply, and they vary by city. We work with homeowners, contractors, designers and qualified professionals so those requirements are covered before fabrication and installation.',
+    ],
+    // Photo slideshow beside the heading (components/PhotoSlideshow.jsx).
+    // From the Skylights photos; no city captions, since the cities of those
+    // jobs aren't recorded.
+    heroSlides: [
+      { src: 'project-164', position: 'center 55%' }, // pyramid skylight, city & mountain view
+      { src: 'project-166', position: 'center 50%' }, // ridge skylight, large flat roof
+      { src: 'project-169', position: 'center 50%' }, // sloped skylight, ocean & mountain view
+      { src: 'project-170', position: 'center 50%' }, // single-slope skylight, rooftop deck
+      { src: 'project-176', position: 'center 50%' }, // flat multi-panel skylight, black frame
+    ],
+    // Photo grid on the service page: the Skylights photos plus the Lions Bay
+    // skylight replacement, each linking to its gallery on /projects.
+    gallery: {
+      collection: ['Skylights', 'Lions Bay'],
+      heading: "Skylights We've Installed",
+      intro: 'Pyramid, ridge, single-slope and flat glass skylights and sloped glazing on homes and flat roofs, plus a skylight replacement in Lions Bay.',
+      photos: ['project-164', 'project-166', 'project-167', 'project-168', 'project-169', 'project-170', 'project-171', 'project-172', 'project-174', 'project-176', 'project-177', 'project-27'],
+      allLabel: ['skylight photos', 'Lions Bay photos'],
+    },
     blurb: 'New skylight installations or replacements for aging, leaking, or cloudy units — bringing natural light into kitchens, stairwells, and living spaces.',
     icon: 'skylight',
     // Service card background: 800px copy of project-27 (Lions Bay skylight replacement).
@@ -855,6 +917,35 @@ export const PROJECTS = [
       { src: '/images/project-135.webp', label: 'Glass Landing Guard - Standoff Mounted' },
     ],
   },
+  {
+    // Skylight jobs from many buildings (photos from Lino, 2026-12-01). Not
+    // marked `collection: true`, because that flag claims the jobs come from
+    // COLLECTION_CITIES; these cities aren't known, so no city is named.
+    name: 'Skylights',
+    summary: 'Pyramid, ridge, single-slope and flat glass skylights, and sloped glazing',
+    photos: [
+      { src: '/images/project-164.webp', label: 'Pyramid Skylight - City & Mountain View' },
+      { src: '/images/project-165.webp', label: 'Pyramid Skylight - Flat Roof' },
+      { src: '/images/project-166.webp', label: 'Ridge Skylight - Large Flat Roof' },
+      { src: '/images/project-167.webp', label: 'Multi-Panel Ridge Skylight' },
+      { src: '/images/project-168.webp', label: 'Large Ridge Skylight - Textured Glass' },
+      { src: '/images/project-169.webp', label: 'Sloped Skylight - Ocean & Mountain View' },
+      { src: '/images/project-170.webp', label: 'Single-Slope Skylight - Rooftop Deck' },
+      { src: '/images/project-171.webp', label: 'Single-Slope Skylight - Black Frame' },
+      { src: '/images/project-172.webp', label: 'Pressure-Plate Skylight - Sloped' },
+      { src: '/images/project-173.webp', label: 'Single-Slope Skylight - Flat Roof' },
+      { src: '/images/project-174.webp', label: 'Multi-Panel Single-Slope Skylight' },
+      { src: '/images/project-175.webp', label: 'Sloped Glazing - Dark Frame' },
+      { src: '/images/project-176.webp', label: 'Flat Multi-Panel Skylight - Black Frame' },
+      { src: '/images/project-177.webp', label: 'Flat Multi-Panel Skylight - Dark Frame' },
+      { src: '/images/project-178.webp', label: 'Flat Skylight - During Installation' },
+      { src: '/images/project-179.webp', label: 'Flat Skylight - City & Mountain View' },
+      { src: '/images/project-180.webp', label: 'Flat Glass Skylight - Rooftop' },
+      { src: '/images/project-181.webp', label: 'Flat Glass Skylight Panels - Grate Below' },
+      { src: '/images/project-182.webp', label: 'Standoff-Mounted Flat Glass Panel' },
+      { src: '/images/project-183.webp', label: 'Skylight - Interior View' },
+    ],
+  },
 ];
 
 // Trust signals — pull these out of paragraph text and show them as a strip
@@ -1051,6 +1142,59 @@ export const FAQ_GROUPS = [
         q: 'Do you install interior glass partitions?',
         a: 'Yes. Glass partitions define offices, meeting rooms, and some residential spaces while keeping them open and bright. Clear, frosted, or patterned glass can be used depending on privacy needs, layout, door operation, and mounting conditions.',
         link: { to: '/services/commercial-glazing-office-partitions', label: 'Office partition options' },
+      },
+    ],
+  },
+  {
+    title: 'Commercial glazing & office partitions',
+    // Also shown on /services/commercial-glazing-office-partitions, which
+    // carries the FAQPage schema for this group (the Services page leaves it out).
+    service: 'commercial-glazing-office-partitions',
+    faqs: [
+      {
+        q: 'Do you install frameless glass office partitions?',
+        a: 'Yes. Frameless partitions use large clear glass panels with minimal visible framing to create private offices, meeting rooms, boardrooms and reception areas while keeping natural light moving through the workplace. On Hamilton Street in Vancouver, for example, we enclosed an office in a timber-beam loft with a frameless glass partition and glass swing door.',
+        link: { to: '/services/commercial-glazing-office-partitions/frameless-office-partitions', label: 'Frameless office partitions' },
+      },
+      {
+        q: 'Can office glass partitions give us privacy?',
+        a: 'Yes. Frosted, tinted, textured, decorative and laminated glass can all provide visual separation for offices, meeting rooms and sensitive areas while still letting light through. The glass is chosen to suit the design and how much privacy each room needs.',
+        link: { to: '/services/commercial-glazing-office-partitions/privacy-boardroom-black-framed', label: 'Privacy glass, boardrooms & black-framed partitions' },
+      },
+      {
+        q: 'Do you install commercial storefronts and entrance doors?',
+        a: 'Yes. We install storefront framing, entrance doors and glazing for retail spaces, offices, restaurants and showrooms, with anodized, bronze, matte black or custom-colour finishes. Recent work includes a Langley storefront with an aluminum frame, glass sidelites and a transom around frameless glass doors on hydraulic floor closers.',
+        link: { to: '/services/commercial-glazing-office-partitions/storefront-glazing', label: 'Commercial storefront glazing' },
+      },
+      {
+        q: 'Do you work with contractors and designers on commercial projects?',
+        a: "Yes. Most commercial glass is part of a larger build, so we work from the project's drawings, specifications and scope of work, and coordinate our installation with the designer, architect, contractor and other trades.",
+      },
+    ],
+  },
+  {
+    title: 'Skylights',
+    // Also shown on /services/skylights, which carries the FAQPage schema for
+    // this group (the Services page leaves it out).
+    service: 'skylights',
+    faqs: [
+      {
+        q: 'Can you replace a fogged or leaking skylight?',
+        a: 'Yes. Skylights are often replaced because of age, a failed insulated sealed unit, condensation or fogging between the panes, damaged glass or water-related concerns. We review the existing skylight and frame, measure the opening and coordinate the replacement before it is fabricated or ordered.',
+        link: { to: '/services/skylights/skylight-replacement', label: 'Skylight replacement' },
+      },
+      {
+        q: 'Do you install new skylights?',
+        a: 'Yes, for homes and commercial buildings. Dome and flat skylight systems cover most projects, and flat systems can use several glass panels for a larger opening. The system is chosen to suit the approved design, the opening and the roof.',
+        link: { to: '/services/skylights/new-skylight-installation', label: 'New skylight installation' },
+      },
+      {
+        q: 'Which skylight system is right for my building?',
+        a: 'That depends on the existing or proposed opening, its size, the roof configuration, the glazing requirements and the look you want. We work with several suppliers, so we can compare systems and recommend one that suits the project rather than one product for every roof.',
+      },
+      {
+        q: 'Do skylights need a permit?',
+        a: 'It depends on the project. Building-code, safety glazing, structural, roofing and permit requirements can apply to skylights and vary by city, building type and application. We work with you, your contractor and any qualified professionals so those requirements are confirmed before fabrication and installation.',
       },
     ],
   },
