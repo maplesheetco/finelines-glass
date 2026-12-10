@@ -41,7 +41,7 @@ const STATIC_PAGES = {
   },
   '/hardware-finishes': {
     title: `Shower & Glass Hardware Finishes | ${BRAND}`,
-    description: 'Hardware finishes, shower and railing glass types and thicknesses, and mirror colors and edges, sourced through multiple suppliers to suit your project.',
+    description: 'Shower and glass hardware finishes, glass types and thicknesses, and mirror options. Need hardware only? We order it for you and ship across Canada.',
   },
   '/projects': {
     title: `Completed Glass Projects in Vancouver | ${BRAND}`,

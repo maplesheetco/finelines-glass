@@ -105,7 +105,7 @@ export const CITY_PAGES = [
     name: 'Burnaby',
     area: 'Greater Vancouver',
     intro: [
-      "Burnaby is right next door to our Vancouver shop. We install frameless showers, glass railings, mirrors, office partitions and window glass for Burnaby homeowners, strata owners and businesses.",
+      "Burnaby is right next door to our Vancouver location. We install frameless showers, glass railings, mirrors, office partitions and window glass for Burnaby homeowners, strata owners and businesses.",
       'Whether it is a condo bathroom upgrade, new railings on a house or townhouse, or glass partitions for an office, every job is measured on site and installed by our own team.',
     ],
     projects: [],
@@ -116,7 +116,7 @@ export const CITY_PAGES = [
     name: 'Richmond',
     area: 'Greater Vancouver',
     intro: [
-      'Finelines Glass installs shower enclosures, glass railings, mirrors, windows and custom glass across Richmond, a short drive south of our Vancouver shop.',
+      'Finelines Glass installs shower enclosures, glass railings, mirrors, windows and custom glass across Richmond, a short drive south of our Vancouver location.',
       'Our recent work in Richmond includes a glass shower enclosure, and we also take on bathroom renovations, railings and mirror walls for Richmond homeowners and contractors.',
     ],
     projects: ['Richmond'],
@@ -183,7 +183,7 @@ export const CITY_PAGES = [
     name: 'Delta',
     area: 'the Lower Mainland',
     intro: [
-      'Finelines Glass installs frameless showers, glass railings, wine rooms, interior glass doors and mirrors in Delta, from North Delta down to Ladner and Tsawwassen. It is a short drive from our Vancouver shop through Richmond.',
+      'Finelines Glass installs frameless showers, glass railings, wine rooms, interior glass doors and mirrors in Delta, from North Delta down to Ladner and Tsawwassen. It is a short drive from our Vancouver location through Richmond.',
       'Some of the homes in our project collections are in Delta. Every job there is measured on site and installed by our own team, whether it is a single shower door or railings for a full renovation.',
       'Our recent work in Delta includes a frameless sliding shower door: clear glass panels on a top-mounted roller track, set on the curb of a marble-tiled walk-in shower with a corner bench.',
     ],
@@ -1104,6 +1104,11 @@ export const FAQ_GROUPS = [
       {
         q: 'Do you sell glass only, or do repairs?',
         a: "We don't sell glass only: every project includes both the glass and professional installation. If you only need a piece of glass cut to size, a local glass supplier or manufacturer is the quickest option. We do take repair calls on existing glass, such as replacing shower door hinges or sweeps and re-siliconing, with a 3-hour minimum charge for repair calls.",
+      },
+      {
+        q: 'Can I buy glass hardware without an installation?',
+        a: "Yes. Most glass hardware suppliers only sell to trade accounts, so we can order shower hinges, handles, clamps, sweeps and other glass hardware for you. Send us a photo of the part or its model number, the finish and how many you need, and we'll find the right piece. You can pick it up from our Vancouver location, or we can ship it anywhere in Canada.",
+        link: { to: '/hardware-finishes#hardware-only', label: 'Ask about hardware only' },
       },
       {
         q: 'How long does an installation take?',

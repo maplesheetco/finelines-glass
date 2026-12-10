@@ -1765,3 +1765,90 @@ textarea:focus-visible,
   outline: 3px solid var(--amber);
   outline-offset: 2px;
 }
+
+/* ---------- Hardware-only inquiry (Hardware & Finishes page) ---------- */
+.hardware-only-card {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 36px;
+  padding: 36px;
+  background: var(--glass-tint);
+  border: 1px solid #d6e2ec;
+  border-left: 4px solid var(--amber);
+  border-radius: 14px;
+  scroll-margin-top: 100px;
+}
+.hardware-only-card .section-heading { margin-bottom: 14px; }
+.hardware-only-eyebrow {
+  margin: 0 0 6px;
+  color: var(--amber);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hardware-only-lead { margin: 0 0 18px; color: var(--gray); line-height: 1.7; }
+.hardware-only-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+.hardware-only-items li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.hardware-only-items li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.32em;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--amber);
+  border-bottom: 2px solid var(--amber);
+  transform: rotate(-45deg);
+}
+.hardware-only-fine { margin: 18px 0 0; font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+.hardware-only-aside {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(27, 42, 74, 0.08);
+  align-self: start;
+}
+.hardware-only-aside h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--navy); }
+.hardware-only-aside ul { margin: 0 0 14px; padding-left: 20px; color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+.hardware-only-aside li + li { margin-top: 4px; }
+.hardware-only-photo-tip { margin: 0 0 18px; font-size: 0.88rem; color: var(--gray); }
+.hardware-only-photo-tip a,
+.hardware-only-lead a { color: var(--navy); font-weight: 600; text-decoration: underline; }
+.hardware-only-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 860px) {
+  .hardware-only-card { grid-template-columns: 1fr; padding: 26px 20px; gap: 24px; }
+}
+@media (max-width: 480px) {
+  .hardware-only-items { grid-template-columns: 1fr; }
+  .hardware-only-actions .btn { width: 100%; text-align: center; }
+}
+
+/* Contact page: hardware inquiry banner and link */
+.contact-topic-note {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--navy);
+  background: var(--glass-tint);
+  border-radius: 6px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.contact-hardware-link { margin: -8px 0 20px; font-size: 0.9rem; color: var(--gray); }
+.contact-hardware-link a,
+.contact-topic-note a { color: var(--navy); font-weight: 600; text-decoration: underline; }
