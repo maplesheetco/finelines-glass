@@ -1107,7 +1107,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'Can I buy glass hardware without an installation?',
-        a: "Yes. Most glass hardware suppliers only sell to trade accounts, so we can order shower hinges, handles, clamps, sweeps and other glass hardware for you. Send us a photo of the part or its model number, the finish and how many you need, and we'll find the right piece.",
+        a: "Yes. Most glass hardware suppliers only sell to trade accounts, so we can order shower hinges, handles, clamps, sweeps and other glass hardware for you. Send us a photo of the part or its model number, the finish and how many you need, and we'll find the right piece. We can also ship it to you.",
         link: { to: '/hardware-finishes#hardware-only', label: 'Ask about hardware only' },
       },
       {
