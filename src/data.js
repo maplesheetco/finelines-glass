@@ -1106,6 +1106,11 @@ export const FAQ_GROUPS = [
         a: "We don't sell glass only: every project includes both the glass and professional installation. If you only need a piece of glass cut to size, a local glass supplier or manufacturer is the quickest option. We do take repair calls on existing glass, such as replacing shower door hinges or sweeps and re-siliconing, with a 3-hour minimum charge for repair calls.",
       },
       {
+        q: 'Can I buy glass hardware without an installation?',
+        a: "Yes. Most glass hardware suppliers only sell to trade accounts, so we can order shower hinges, handles, clamps, sweeps and other glass hardware for you. Send us a photo of the part or its model number, the finish and how many you need, and we'll find the right piece.",
+        link: { to: '/hardware-finishes#hardware-only', label: 'Ask about hardware only' },
+      },
+      {
         q: 'How long does an installation take?',
         a: "It depends on the size of the project. A single shower enclosure or mirror can often be completed in a day, while larger jobs take longer.",
       },

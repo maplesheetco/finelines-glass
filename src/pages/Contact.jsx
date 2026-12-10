@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { COMPANY } from '../data.js';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal.jsx';
@@ -8,6 +8,15 @@ import { sendToFormspree, openMailto } from '../forms.js';
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  // /contact?topic=hardware comes from the "Need glass hardware only?" box on
+  // the Hardware & Finishes page. Read after mount so the prerendered HTML
+  // (which has no query string) hydrates cleanly.
+  const [topic, setTopic] = useState('');
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('topic');
+    if (t === 'hardware') setTopic('hardware');
+  }, []);
+  const isHardware = topic === 'hardware';
 
   // Sends through Formspree when it's set up (see src/forms.js); otherwise
   // opens the visitor's email app with the message filled in.
@@ -15,7 +24,9 @@ export default function Contact() {
     e.preventDefault();
     if (sending) return;
     const data = new FormData(e.target);
-    const subject = `Website enquiry from ${data.get('name')}`;
+    const subject = isHardware
+      ? `Hardware inquiry from ${data.get('name')}`
+      : `Website enquiry from ${data.get('name')}`;
     const fields = {
       Message: data.get('message'),
       Name: data.get('name'),
@@ -25,7 +36,7 @@ export default function Contact() {
     setSending(true);
     const sent = await sendToFormspree({ subject, replyTo: data.get('email'), fields });
     setSending(false);
-    trackEvent('generate_lead', { form_name: 'contact' });
+    trackEvent('generate_lead', { form_name: isHardware ? 'contact_hardware' : 'contact' });
     if (!sent) openMailto({ subject, fields });
     setSubmitted(sent ? 'sent' : 'mailto');
   }
@@ -127,7 +138,21 @@ export default function Contact() {
               </div>
             ) : (
               <>
-              <p className="scope-note">{COMPANY.scopeNote}</p>
+              {isHardware ? (
+                <p className="contact-topic-note">
+                  <strong>Hardware inquiry.</strong> Tell us the part, finish and quantity you need.
+                  Photos help the most: email them to{' '}
+                  <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent('Hardware inquiry')}`}>{COMPANY.email}</a>.
+                </p>
+              ) : (
+                <>
+                  <p className="scope-note">{COMPANY.scopeNote}</p>
+                  <p className="contact-hardware-link">
+                    Need glass hardware only, like a shower hinge or handle?{' '}
+                    <Link to="/hardware-finishes#hardware-only">Here's how we can help</Link>.
+                  </p>
+                </>
+              )}
               <form className="contact-form" onSubmit={handleSubmit}>
                 <div>
                   <label htmlFor="name">Name</label>
@@ -142,8 +167,13 @@ export default function Contact() {
                   <input id="phone" name="phone" type="tel" />
                 </div>
                 <div>
-                  <label htmlFor="message">Tell us about your project</label>
-                  <textarea id="message" name="message" required />
+                  <label htmlFor="message">{isHardware ? 'What hardware do you need?' : 'Tell us about your project'}</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    placeholder={isHardware ? 'Part (e.g. shower door hinge), brand or model number if known, finish, quantity, glass thickness' : undefined}
+                  />
                 </div>
                 <button className="btn btn-primary" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send'}</button>
                 <p className="form-privacy-note">We use your details only to reply about your project. See our <Link to="/privacy-policy">Privacy Policy</Link>.</p>

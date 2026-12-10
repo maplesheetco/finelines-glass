@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY } from '../data.js';
 import Reveal from '../components/Reveal.jsx';
@@ -117,7 +117,34 @@ const MIRROR_EDGES = [
   { name: 'Beveled Edge', description: "An angled, faceted edge cut around the mirror's perimeter for a more decorative look." },
 ];
 
+// Hardware-only orders: glass hardware suppliers sell to trade accounts only,
+// so homeowners and others order through us. Never show prices or mention
+// trade/retail pricing here (owner rule, 2026-12-10).
+const HARDWARE_ONLY_ITEMS = [
+  'Shower door hinges and pivots',
+  'Door handles, pulls and knobs',
+  'Glass clamps and brackets',
+  'Sweeps, seals and drip rails',
+  'Standoffs and railing fittings',
+  'Header bars and support bars',
+];
+
+const HARDWARE_ONLY_CHECKLIST = [
+  'A photo of the part (and where it goes), or the brand and model number if you have it',
+  'The finish, for example polished chrome or matte black',
+  'How many you need',
+  'Your glass thickness, if you know it',
+];
+
 export default function HardwareFinishes() {
+  // Links like /hardware-finishes#hardware-only (from the Contact page and
+  // FAQ) arrive after a lazy load, so the browser can't jump on its own.
+  useEffect(() => {
+    if (window.location.hash !== '#hardware-only') return;
+    const el = document.getElementById('hardware-only');
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  }, []);
+
   return (
     <>
       <section className="page-hero">
@@ -131,12 +158,12 @@ export default function HardwareFinishes() {
       <section className="block tint">
         <div className="container" style={{ maxWidth: 760 }}>
           <p style={{ lineHeight: 1.7, color: 'var(--gray)', margin: 0 }}>
-            We don't sell hardware separately. We source it through a range of trusted suppliers,
-            so we can match the right hinge, handle and finish to each project instead of being
-            limited to one brand's lineup. The glass and mirror options below are our standard
-            offering; if your project calls for a less common spec, we work with your designer or
-            contractor to research and source it. Exact availability and lead time for each piece
-            are confirmed during your consultation.
+            We source hardware through a range of trusted suppliers, so we can match the right
+            hinge, handle and finish to each project instead of being limited to one brand's
+            lineup. The glass and mirror options below are our standard offering; if your project
+            calls for a less common spec, we work with your designer or contractor to research and
+            source it. Exact availability and lead time for each piece are confirmed during your
+            consultation. Only need the hardware? <a href="#hardware-only">See below</a>.
           </p>
         </div>
       </section>
@@ -171,6 +198,45 @@ export default function HardwareFinishes() {
                 </div>
               </Reveal>
             ))}
+          </div>
+
+          <div className="hardware-only-card" id="hardware-only">
+            <div>
+              <p className="hardware-only-eyebrow">Hardware only</p>
+              <h2 className="section-heading">Need glass hardware only?</h2>
+              <p className="hardware-only-lead">
+                Most glass hardware suppliers only sell to trade accounts, which makes it hard to
+                find the right part on your own. We can order it for you from the same suppliers we
+                use on our own installations. Whether you're a homeowner replacing a worn shower
+                hinge, a handy DIYer, or a builder who needs a matching handle, send us a quick
+                inquiry and we'll find the right piece.
+              </p>
+              <ul className="hardware-only-items">
+                {HARDWARE_ONLY_ITEMS.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="hardware-only-fine">
+                Need it installed too? We also take repair calls on existing glass, like replacing a
+                hinge or sweep.
+              </p>
+            </div>
+            <div className="hardware-only-aside">
+              <h3>What to include in your inquiry</h3>
+              <ul>
+                {HARDWARE_ONLY_CHECKLIST.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="hardware-only-photo-tip">
+                Photos help the most. Email them to{' '}
+                <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent('Hardware inquiry')}`}>{COMPANY.email}</a>.
+              </p>
+              <div className="hardware-only-actions">
+                <Link className="btn btn-primary" to="/contact?topic=hardware">Inquire about hardware</Link>
+                <a className="btn btn-outline-navy" href={COMPANY.phoneHref}>Call {COMPANY.phone}</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
