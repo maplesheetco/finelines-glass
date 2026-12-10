@@ -41,7 +41,7 @@ const STATIC_PAGES = {
   },
   '/hardware-finishes': {
     title: `Shower & Glass Hardware Finishes | ${BRAND}`,
-    description: 'Shower and glass hardware finishes, glass types and thicknesses, and mirror options. Need hardware only? We order hinges, handles and clamps for you.',
+    description: 'Shower and glass hardware finishes, glass types and thicknesses, and mirror options. Need hardware only? We order it for you and ship across Canada.',
   },
   '/projects': {
     title: `Completed Glass Projects in Vancouver | ${BRAND}`,

@@ -134,7 +134,7 @@ const HARDWARE_ONLY_CHECKLIST = [
   'The finish, for example polished chrome or matte black',
   'How many you need',
   'Your glass thickness, if you know it',
-  'Your city or shipping address, if you need it shipped',
+  "Whether you'll pick it up, or your shipping address if you need it shipped",
 ];
 
 export default function HardwareFinishes() {
@@ -210,8 +210,8 @@ export default function HardwareFinishes() {
                 find the right part on your own. We can order it for you from the same suppliers we
                 use on our own installations. Whether you're a homeowner replacing a worn shower
                 hinge, a handy DIYer, or a builder who needs a matching handle, send us a quick
-                inquiry and we'll find the right piece. If you're not nearby, we can also ship your
-                hardware to you.
+                inquiry and we'll find the right piece. Pick it up from our Vancouver location, or we can
+                ship it anywhere in Canada.
               </p>
               <ul className="hardware-only-items">
                 {HARDWARE_ONLY_ITEMS.map((item) => (
