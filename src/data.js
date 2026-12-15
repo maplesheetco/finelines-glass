@@ -880,6 +880,7 @@ export const PROJECTS = [
     name: 'W 48th Ave. Vancouver',
     summary: 'Interior stair railings in 15mm Starphire® tempered structural glass, plus exterior frameless glass railings with a matte black top cap on the rooftop deck and front balconies',
     photos: [
+      { src: '/images/project-191.webp', label: 'Front Elevation - Balcony & Rooftop Glass Railings' },
       { src: '/images/project-184.webp', label: 'Rooftop Deck - Frameless Glass Railing, Matte Black Top Cap' },
       { src: '/images/project-185.webp', label: 'Rooftop Glass Railing - Corner View' },
       { src: '/images/project-186.webp', label: 'Rooftop Glass Railing Beside the Upper Floor' },
@@ -887,7 +888,6 @@ export const PROJECTS = [
       { src: '/images/project-188.webp', label: 'Rooftop Glass Railing - Matte Black Top Cap' },
       { src: '/images/project-189.webp', label: 'Rooftop Glass Railing & Planters' },
       { src: '/images/project-190.webp', label: 'Front Balcony Glass Railing' },
-      { src: '/images/project-191.webp', label: 'Front Elevation - Balcony & Rooftop Glass Railings' },
       { src: '/images/project-192.webp', label: 'Street View - Balcony & Rooftop Glass Railings' },
       { src: '/images/project-193.webp', label: 'Interior Stair Railing - 15mm Starphire Structural Glass' },
       { src: '/images/project-194.webp', label: 'Structural Glass Stair Railing & Open Landing' },
