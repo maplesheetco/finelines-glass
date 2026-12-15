@@ -95,9 +95,9 @@ export const CITY_PAGES = [
     area: 'Greater Vancouver',
     intro: [
       "Vancouver is home for Finelines Glass. Our shop is on East Kent Avenue, and we work right across the city, from downtown ensuites to West Side homes and commercial spaces.",
-      'Recent Vancouver jobs include exterior and interior glass railings, a glass wine cellar and frameless showers on Bellevue Drive, a wine cellar on Cedarhurst Street, shower enclosures on West 34th, a full ensuite and walk-in closet on West Cordova, the backlit onyx bar and glass shelving at the Marine Drive Skybar, and a Laurier Street home with a steam shower, several custom cut tempered glass shower enclosures and custom shaped mirrors. On Hamilton Street we enclosed an office in a timber-beam loft with a frameless glass partition and glass swing door.',
+      'Recent Vancouver jobs include exterior and interior glass railings, a glass wine cellar and frameless showers on Bellevue Drive, a wine cellar on Cedarhurst Street, shower enclosures on West 34th, a full ensuite and walk-in closet on West Cordova, the backlit onyx bar and glass shelving at the Marine Drive Skybar, and a Laurier Street home with a steam shower, several custom cut tempered glass shower enclosures and custom shaped mirrors. On Hamilton Street we enclosed an office in a timber-beam loft with a frameless glass partition and glass swing door. On West 48th Avenue we installed exterior frameless glass railings with a matte black top cap around a rooftop deck and the front balconies.',
     ],
-    projects: ['Laurier St. Vancouver', 'Hamilton St. Vancouver', 'Bellevue Dr. - Vancouver', 'West Cordova - Vancouver', 'Marine Drive - Skybar - Vancouver', 'Cedarhurst St. - Vancouver', 'West 34th Vancouver'],
+    projects: ['W 48th Ave. Vancouver', 'Laurier St. Vancouver', 'Hamilton St. Vancouver', 'Bellevue Dr. - Vancouver', 'West Cordova - Vancouver', 'Marine Drive - Skybar - Vancouver', 'Cedarhurst St. - Vancouver', 'West 34th Vancouver'],
     nearby: ['Burnaby', 'Richmond', 'North Vancouver', 'West Vancouver', 'New Westminster'],
   },
   {
@@ -358,11 +358,13 @@ export const SERVICES = [
     serviceType: 'Glass railing installation',
     catalogName: 'Glass railing systems',
     gallery: {
-      collection: 'Glass Railings',
+      // The W 48th Ave. rooftop job first, then hand-picked photos from the
+      // Glass Railings collection (no city captions on collection photos).
+      collection: ['W 48th Ave. Vancouver', 'Glass Railings'],
       heading: "Glass Railings We've Installed",
-      intro: 'Stair railings, floating-stair glass walls, rooftop and deck guards and a curved landing railing from homes across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
-      every: 4,
-      allLabel: 'glass railing photos',
+      intro: 'A rooftop deck and balconies on West 48th Avenue in Vancouver with frameless glass and a matte black top cap, plus stair railings, floating-stair glass walls, rooftop and deck guards and a curved landing railing from homes across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
+      photos: ['project-184', 'project-191', 'project-86', 'project-119', 'project-90', 'project-94', 'project-98', 'project-102', 'project-106', 'project-110', 'project-118', 'project-126'],
+      allLabel: ['W 48th Ave. photos', 'glass railing photos'],
     },
     blurb: 'Modern, code-compliant railings for decks, balconies, and staircases that keep your view open instead of blocked.',
     icon: 'railing',
@@ -716,6 +718,7 @@ export const PROJECTS_PREVIEW = [
   { src: '/images/project-142.webp', caption: 'Delta - Serenity Frameless Sliding Shower Door' },
   { src: '/images/project-146.webp', caption: 'Laurier St. Vancouver - Full-Height Steam Shower Enclosure' },
   { src: '/images/project-159.webp', caption: 'Hamilton St. Vancouver - Frameless Glass Office Partition' },
+  { src: '/images/project-184.webp', caption: 'W 48th Ave. Vancouver - Rooftop Glass Railing, Matte Black Top Cap' },
 ];
 
 // Projects page gallery, grouped by job instead of one-photo-per-tile. Each
@@ -870,6 +873,21 @@ export const PROJECTS = [
       { src: '/images/project-156.webp', label: 'Master Bath - Freestanding Tub & Glass Shower' },
       { src: '/images/project-157.webp', label: 'Frameless Shower & Oval Mirror - Penny Tile Floor' },
       { src: '/images/project-158.webp', label: 'Frameless Shower Enclosure - Penny Tile Floor' },
+    ],
+  },
+  {
+    name: 'W 48th Ave. Vancouver',
+    summary: 'Exterior frameless glass railings with a matte black top cap, around a rooftop deck and front balconies',
+    photos: [
+      { src: '/images/project-184.webp', label: 'Rooftop Deck - Frameless Glass Railing, Matte Black Top Cap' },
+      { src: '/images/project-185.webp', label: 'Rooftop Glass Railing - Corner View' },
+      { src: '/images/project-186.webp', label: 'Rooftop Glass Railing Beside the Upper Floor' },
+      { src: '/images/project-187.webp', label: 'Glass Railing Along the Rooftop Terrace' },
+      { src: '/images/project-188.webp', label: 'Rooftop Glass Railing - Matte Black Top Cap' },
+      { src: '/images/project-189.webp', label: 'Rooftop Glass Railing & Planters' },
+      { src: '/images/project-190.webp', label: 'Front Balcony Glass Railing' },
+      { src: '/images/project-191.webp', label: 'Front Elevation - Balcony & Rooftop Glass Railings' },
+      { src: '/images/project-192.webp', label: 'Street View - Balcony & Rooftop Glass Railings' },
     ],
   },
   {
