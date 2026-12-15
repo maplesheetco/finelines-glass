@@ -95,7 +95,7 @@ export const CITY_PAGES = [
     area: 'Greater Vancouver',
     intro: [
       "Vancouver is home for Finelines Glass. Our shop is on East Kent Avenue, and we work right across the city, from downtown ensuites to West Side homes and commercial spaces.",
-      'Recent Vancouver jobs include exterior and interior glass railings, a glass wine cellar and frameless showers on Bellevue Drive, a wine cellar on Cedarhurst Street, shower enclosures on West 34th, a full ensuite and walk-in closet on West Cordova, the backlit onyx bar and glass shelving at the Marine Drive Skybar, and a Laurier Street home with a steam shower, several custom cut tempered glass shower enclosures and custom shaped mirrors. On Hamilton Street we enclosed an office in a timber-beam loft with a frameless glass partition and glass swing door. On West 48th Avenue we installed exterior frameless glass railings with a matte black top cap around a rooftop deck and the front balconies.',
+      'Recent Vancouver jobs include exterior and interior glass railings, a glass wine cellar and frameless showers on Bellevue Drive, a wine cellar on Cedarhurst Street, shower enclosures on West 34th, a full ensuite and walk-in closet on West Cordova, the backlit onyx bar and glass shelving at the Marine Drive Skybar, and a Laurier Street home with a steam shower, several custom cut tempered glass shower enclosures and custom shaped mirrors. On Hamilton Street we enclosed an office in a timber-beam loft with a frameless glass partition and glass swing door. On West 48th Avenue we installed interior stair railings in 15mm Starphire® tempered structural glass, plus exterior frameless glass railings with a matte black top cap around the rooftop deck and front balconies.',
     ],
     projects: ['W 48th Ave. Vancouver', 'Laurier St. Vancouver', 'Hamilton St. Vancouver', 'Bellevue Dr. - Vancouver', 'West Cordova - Vancouver', 'Marine Drive - Skybar - Vancouver', 'Cedarhurst St. - Vancouver', 'West 34th Vancouver'],
     nearby: ['Burnaby', 'Richmond', 'North Vancouver', 'West Vancouver', 'New Westminster'],
@@ -358,12 +358,12 @@ export const SERVICES = [
     serviceType: 'Glass railing installation',
     catalogName: 'Glass railing systems',
     gallery: {
-      // The W 48th Ave. rooftop job first, then hand-picked photos from the
+      // The W 48th Ave. job first (interior stair + rooftop), then hand-picked photos from the
       // Glass Railings collection (no city captions on collection photos).
       collection: ['W 48th Ave. Vancouver', 'Glass Railings'],
       heading: "Glass Railings We've Installed",
-      intro: 'A rooftop deck and balconies on West 48th Avenue in Vancouver with frameless glass and a matte black top cap, plus stair railings, floating-stair glass walls, rooftop and deck guards and a curved landing railing from homes across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
-      photos: ['project-184', 'project-191', 'project-86', 'project-119', 'project-90', 'project-94', 'project-98', 'project-102', 'project-106', 'project-110', 'project-118', 'project-126'],
+      intro: 'A West 48th Avenue home in Vancouver with 15mm Starphire® structural glass stair railings inside and frameless glass with a matte black top cap on the rooftop deck and balconies, plus stair railings, floating-stair glass walls, rooftop and deck guards and a curved landing railing from homes across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
+      photos: ['project-193', 'project-184', 'project-195', 'project-191', 'project-86', 'project-119', 'project-90', 'project-94', 'project-98', 'project-102', 'project-106', 'project-110'],
       allLabel: ['W 48th Ave. photos', 'glass railing photos'],
     },
     blurb: 'Modern, code-compliant railings for decks, balconies, and staircases that keep your view open instead of blocked.',
@@ -719,6 +719,7 @@ export const PROJECTS_PREVIEW = [
   { src: '/images/project-146.webp', caption: 'Laurier St. Vancouver - Full-Height Steam Shower Enclosure' },
   { src: '/images/project-159.webp', caption: 'Hamilton St. Vancouver - Frameless Glass Office Partition' },
   { src: '/images/project-184.webp', caption: 'W 48th Ave. Vancouver - Rooftop Glass Railing, Matte Black Top Cap' },
+  { src: '/images/project-193.webp', caption: 'W 48th Ave. Vancouver - Starphire Structural Glass Stair Railing' },
 ];
 
 // Projects page gallery, grouped by job instead of one-photo-per-tile. Each
@@ -877,7 +878,7 @@ export const PROJECTS = [
   },
   {
     name: 'W 48th Ave. Vancouver',
-    summary: 'Exterior frameless glass railings with a matte black top cap, around a rooftop deck and front balconies',
+    summary: 'Interior stair railings in 15mm Starphire® tempered structural glass, plus exterior frameless glass railings with a matte black top cap on the rooftop deck and front balconies',
     photos: [
       { src: '/images/project-184.webp', label: 'Rooftop Deck - Frameless Glass Railing, Matte Black Top Cap' },
       { src: '/images/project-185.webp', label: 'Rooftop Glass Railing - Corner View' },
@@ -888,6 +889,13 @@ export const PROJECTS = [
       { src: '/images/project-190.webp', label: 'Front Balcony Glass Railing' },
       { src: '/images/project-191.webp', label: 'Front Elevation - Balcony & Rooftop Glass Railings' },
       { src: '/images/project-192.webp', label: 'Street View - Balcony & Rooftop Glass Railings' },
+      { src: '/images/project-193.webp', label: 'Interior Stair Railing - 15mm Starphire Structural Glass' },
+      { src: '/images/project-194.webp', label: 'Structural Glass Stair Railing & Open Landing' },
+      { src: '/images/project-195.webp', label: 'Structural Glass Railing - Upper Landing View' },
+      { src: '/images/project-196.webp', label: 'Floating Stair - Structural Glass Railing & Wall Handrail' },
+      { src: '/images/project-197.webp', label: 'Structural Glass Stairwell - View From Above' },
+      { src: '/images/project-198.webp', label: 'Lower Floor Stair - Structural Glass Railing' },
+      { src: '/images/project-199.webp', label: 'Structural Glass Stair Railing - Lower Floor' },
     ],
   },
   {
