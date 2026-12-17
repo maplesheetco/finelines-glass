@@ -363,7 +363,7 @@ export const SERVICES = [
       collection: ['W 48th Ave. Vancouver', 'Glass Railings'],
       heading: "Glass Railings We've Installed",
       intro: 'A West 48th Avenue home in Vancouver with 15mm Starphire® structural glass stair railings inside and frameless glass with a matte black top cap on the rooftop deck and balconies, plus stair railings, floating-stair glass walls, rooftop and deck guards and a curved landing railing from homes across Greater Vancouver, the Tri-Cities and the Fraser Valley.',
-      photos: ['project-193', 'project-184', 'project-195', 'project-191', 'project-86', 'project-119', 'project-90', 'project-94', 'project-98', 'project-102', 'project-106', 'project-110'],
+      photos: ['project-200', 'project-184', 'project-202', 'project-191', 'project-86', 'project-119', 'project-90', 'project-94', 'project-98', 'project-102', 'project-106', 'project-110'],
       allLabel: ['W 48th Ave. photos', 'glass railing photos'],
     },
     blurb: 'Modern, code-compliant railings for decks, balconies, and staircases that keep your view open instead of blocked.',
@@ -719,7 +719,7 @@ export const PROJECTS_PREVIEW = [
   { src: '/images/project-146.webp', caption: 'Laurier St. Vancouver - Full-Height Steam Shower Enclosure' },
   { src: '/images/project-159.webp', caption: 'Hamilton St. Vancouver - Frameless Glass Office Partition' },
   { src: '/images/project-184.webp', caption: 'W 48th Ave. Vancouver - Rooftop Glass Railing, Matte Black Top Cap' },
-  { src: '/images/project-193.webp', caption: 'W 48th Ave. Vancouver - Starphire Structural Glass Stair Railing' },
+  { src: '/images/project-200.webp', caption: 'W 48th Ave. Vancouver - Starphire Structural Glass Stair Railing' },
 ];
 
 // Projects page gallery, grouped by job instead of one-photo-per-tile. Each
@@ -889,13 +889,13 @@ export const PROJECTS = [
       { src: '/images/project-189.webp', label: 'Rooftop Glass Railing & Planters' },
       { src: '/images/project-190.webp', label: 'Front Balcony Glass Railing' },
       { src: '/images/project-192.webp', label: 'Street View - Balcony & Rooftop Glass Railings' },
-      { src: '/images/project-193.webp', label: 'Interior Stair Railing - 15mm Starphire Structural Glass' },
-      { src: '/images/project-194.webp', label: 'Structural Glass Stair Railing & Open Landing' },
-      { src: '/images/project-195.webp', label: 'Structural Glass Railing - Upper Landing View' },
-      { src: '/images/project-196.webp', label: 'Floating Stair - Structural Glass Railing & Wall Handrail' },
-      { src: '/images/project-197.webp', label: 'Structural Glass Stairwell - View From Above' },
-      { src: '/images/project-198.webp', label: 'Lower Floor Stair - Structural Glass Railing' },
-      { src: '/images/project-199.webp', label: 'Structural Glass Stair Railing - Lower Floor' },
+      { src: '/images/project-200.webp', label: 'Interior Stair Railing - 15mm Starphire Structural Glass, Pendant Lights On' },
+      { src: '/images/project-201.webp', label: 'Structural Glass Stair Railing & Glass Pendant Chandelier' },
+      { src: '/images/project-202.webp', label: 'Structural Glass Railing - Upper Landing & Window Wall' },
+      { src: '/images/project-203.webp', label: 'Floating Stair - Structural Glass Railing & Dining Room' },
+      { src: '/images/project-204.webp', label: 'Structural Glass Stairwell - View From Above' },
+      { src: '/images/project-205.webp', label: 'Upper Landing - Structural Glass Railing Around the Stairwell' },
+      { src: '/images/project-206.webp', label: 'Looking Down the Stair - Structural Glass Railing & Handrail' },
     ],
   },
   {
