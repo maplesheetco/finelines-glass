@@ -10,7 +10,8 @@ import Reveal from './Reveal.jsx';
 // Each card shows a real project photo behind a navy gradient when the
 // service has `cardImage` set in data.js.
 // Card for the homepage "Crane lifts & complex installs" section (Home.jsx),
-// shown after the services on Home and Services. Wording rules are in Home.jsx.
+// shown after the services on every page that uses ServiceGrid
+// (Home, Services, About, city pages). Wording rules are in Home.jsx.
 export const CRANE_CARD = {
   slug: 'crane-installs',
   to: '/#complex-installs',
@@ -31,10 +32,10 @@ const CardLink = React.forwardRef(function CardLink({ to, ...props }, ref) {
     : <Link ref={ref} to={to} {...props} />;
 });
 
-// `extraCards` adds cards after the services (same shape as SERVICES, with
-// `to` instead of `slug`); the homepage uses it for the crane/complex
-// installs card, which links to a section rather than a service page.
-export default function ServiceGrid({ showBlurbs = true, extraCards = [] }) {
+// `extraCards` are added after the services (same shape as SERVICES, with
+// `to` instead of `slug`). By default that is the crane card, which links to
+// a homepage section rather than a service page.
+export default function ServiceGrid({ showBlurbs = true, extraCards = [CRANE_CARD] }) {
   const cards = [...SERVICES.map((s) => ({ ...s, to: `/services/${s.slug}` })), ...extraCards];
   const leftover = cards.length % 3;
   return (

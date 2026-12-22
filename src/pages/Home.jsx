@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY, PROJECTS_PREVIEW, TESTIMONIALS } from '../data.js';
 import TrustStrip from '../components/TrustStrip.jsx';
-import ServiceGrid, { CRANE_CARD } from '../components/ServiceGrid.jsx';
+import ServiceGrid from '../components/ServiceGrid.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
 import Reveal from '../components/Reveal.jsx';
 import PhotoSlideshow from '../components/PhotoSlideshow.jsx';
@@ -172,7 +172,7 @@ export default function Home() {
               From a single custom mirror to a full glass wine cellar, our team handles it start to finish.
             </p>
           </Reveal>
-          <ServiceGrid extraCards={[CRANE_CARD]} />
+          <ServiceGrid />
         </div>
       </section>
 
