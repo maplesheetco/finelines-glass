@@ -9,11 +9,24 @@ import Reveal from './Reveal.jsx';
 // (see .service-grid in index.css) instead of leaving an empty gap.
 // Each card shows a real project photo behind a navy gradient when the
 // service has `cardImage` set in data.js.
-// In-page anchors (#...) use a plain link so the browser scrolls to them.
+// Card for the homepage "Crane lifts & complex installs" section (Home.jsx),
+// shown after the services on Home and Services. Wording rules are in Home.jsx.
+export const CRANE_CARD = {
+  slug: 'crane-installs',
+  to: '/#complex-installs',
+  title: 'Crane Lifts & Complex Installs',
+  blurb: 'Oversized panels, rooftops and hard-to-reach openings. We plan the lift and prepare the site.',
+  icon: 'crane',
+  cardImage: 'service-card-crane-installs',
+  cardImagePosition: 'center 40%',
+  cta: 'See how we do it',
+};
+
+// Links with an anchor (#...) use a plain link so the browser scrolls to them.
 // forwardRef matters: Reveal passes a ref to each card to watch it scroll
 // into view, and without it the cards stay invisible.
 const CardLink = React.forwardRef(function CardLink({ to, ...props }, ref) {
-  return to.startsWith('#')
+  return to.includes('#')
     ? <a ref={ref} href={to} {...props} />
     : <Link ref={ref} to={to} {...props} />;
 });

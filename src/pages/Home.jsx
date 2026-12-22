@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY, PROJECTS_PREVIEW, TESTIMONIALS } from '../data.js';
 import TrustStrip from '../components/TrustStrip.jsx';
-import ServiceGrid from '../components/ServiceGrid.jsx';
+import ServiceGrid, { CRANE_CARD } from '../components/ServiceGrid.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
 import Reveal from '../components/Reveal.jsx';
 import PhotoSlideshow from '../components/PhotoSlideshow.jsx';
@@ -101,17 +101,7 @@ const HERO_INTERVAL = 6000;
 // site preparation for every glass lift, and arranges the crane lift whenever
 // the crane can reach the height. Don't say Finelines owns or operates the
 // crane, and don't name a city or what each panel was for (not known yet).
-const CRANE_CARD = {
-  slug: 'crane-installs',
-  to: '#complex-installs',
-  title: 'Crane Lifts & Complex Installs',
-  blurb: 'Oversized panels, rooftops and hard-to-reach openings. We plan the lift and prepare the site.',
-  icon: 'crane',
-  cardImage: 'service-card-crane-installs',
-  cardImagePosition: 'center 40%',
-  cta: 'See how we do it',
-};
-
+// The matching card (CRANE_CARD) lives in components/ServiceGrid.jsx.
 const CRANE_STEPS = [
   {
     src: 'project-211',
