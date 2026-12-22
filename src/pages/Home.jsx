@@ -97,6 +97,52 @@ const HERO_SLIDES = [
 ];
 const HERO_INTERVAL = 6000;
 
+// Crane lifts and complex installs (Lino, 2026-12-21): Finelines arranges the
+// site preparation for every glass lift, and arranges the crane lift whenever
+// the crane can reach the height. Don't say Finelines owns or operates the
+// crane, and don't name a city or what each panel was for (not known yet).
+const CRANE_CARD = {
+  slug: 'crane-installs',
+  to: '#complex-installs',
+  title: 'Crane Lifts & Complex Installs',
+  blurb: 'Oversized panels, rooftops and hard-to-reach openings. We plan the lift and prepare the site.',
+  icon: 'crane',
+  cardImage: 'service-card-crane-installs',
+  cardImagePosition: 'center 40%',
+  cta: 'See how we do it',
+};
+
+const CRANE_STEPS = [
+  {
+    src: 'project-211',
+    position: 'center 45%',
+    title: 'Delivery & staging',
+    text: 'The glass arrives wrapped and racked, and is staged on site ready for the lift.',
+    alt: 'Wrapped racks of glass panels being lifted off a delivery truck by crane',
+  },
+  {
+    src: 'project-210',
+    position: 'center 40%',
+    title: 'Site preparation',
+    text: 'We prepare the site for the lift: clear access, a safe path overhead and a landing spot.',
+    alt: 'Glass panel held flat by a vacuum lifter under a crane boom, above the trees',
+  },
+  {
+    src: 'project-207',
+    position: 'center 40%',
+    title: 'The lift',
+    text: 'Each panel is held by a vacuum lifter and carried over the roofline to where it goes.',
+    alt: 'Large glass panel on a vacuum lifter hanging from a crane over a house roof',
+  },
+  {
+    src: 'project-209',
+    position: 'center 35%',
+    title: 'Set in place',
+    text: 'The panel is lowered straight to the opening, where our team sets and secures it.',
+    alt: 'Crane lowering a glass panel toward the roof of a building',
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -135,7 +181,47 @@ export default function Home() {
               From a single custom mirror to a full glass wine cellar, our team handles it start to finish.
             </p>
           </Reveal>
-          <ServiceGrid />
+          <ServiceGrid extraCards={[CRANE_CARD]} />
+        </div>
+      </section>
+
+      <section className="block tint" id="complex-installs">
+        <div className="container">
+          <Reveal><h2 className="section-heading">Crane lifts &amp; complex installs</h2></Reveal>
+          <Reveal delay={80}>
+            <p className="section-subheading">
+              Some glass can't go up the stairs. For oversized panels, rooftops and openings high
+              off the ground, we arrange the site preparation for every lift, and we arrange the
+              crane lift too whenever a crane can reach the height.
+            </p>
+          </Reveal>
+          <ol className="crane-steps">
+            {CRANE_STEPS.map((step, i) => (
+              <Reveal delay={(i % 4) * 90} key={step.src}>
+                <li className="crane-step">
+                  <picture>
+                    <source srcSet={`/images/${step.src}.webp`} type="image/webp" />
+                    <img
+                      src={`/images/${step.src}.jpg`}
+                      alt={step.alt}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectPosition: step.position }}
+                    />
+                  </picture>
+                  <div className="crane-step-body">
+                    <span className="crane-step-num">{i + 1}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+          <p className="crane-cta">
+            Planning a job with big or hard-to-reach glass?{' '}
+            <a href="/request-estimate">Tell us about it</a> and we'll plan the lift with you.
+          </p>
         </div>
       </section>
 

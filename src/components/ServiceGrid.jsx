@@ -9,14 +9,23 @@ import Reveal from './Reveal.jsx';
 // (see .service-grid in index.css) instead of leaving an empty gap.
 // Each card shows a real project photo behind a navy gradient when the
 // service has `cardImage` set in data.js.
-export default function ServiceGrid({ showBlurbs = true }) {
-  const leftover = SERVICES.length % 3;
+// In-page anchors (#...) use a plain link so the browser scrolls to them.
+function CardLink({ to, ...props }) {
+  return to.startsWith('#') ? <a href={to} {...props} /> : <Link to={to} {...props} />;
+}
+
+// `extraCards` adds cards after the services (same shape as SERVICES, with
+// `to` instead of `slug`); the homepage uses it for the crane/complex
+// installs card, which links to a section rather than a service page.
+export default function ServiceGrid({ showBlurbs = true, extraCards = [] }) {
+  const cards = [...SERVICES.map((s) => ({ ...s, to: `/services/${s.slug}` })), ...extraCards];
+  const leftover = cards.length % 3;
   return (
     <div className={`grid grid-services service-grid${leftover ? ` leftover-${leftover}` : ''}`}>
-      {SERVICES.map((s, i) => (
+      {cards.map((s, i) => (
         <Reveal delay={(i % 3) * 90} key={s.slug}>
-          <Link
-            to={`/services/${s.slug}`}
+          <CardLink
+            to={s.to}
             className={`card card-link${s.cardImage ? ' service-card-photo' : ''}${showBlurbs ? '' : ' compact'}`}
           >
             {s.cardImage && (
@@ -34,8 +43,8 @@ export default function ServiceGrid({ showBlurbs = true }) {
             <span className="service-card-icon"><ServiceIcon name={s.icon} /></span>
             <h3>{s.title}</h3>
             {showBlurbs && <p>{s.blurb}</p>}
-            <span className="card-link-cta">Learn more &rarr;</span>
-          </Link>
+            <span className="card-link-cta">{s.cta || 'Learn more'} &rarr;</span>
+          </CardLink>
         </Reveal>
       ))}
     </div>

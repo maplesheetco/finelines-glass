@@ -4,6 +4,15 @@ import React from 'react';
 // real site matches exactly. Add a new `case` here whenever a new `icon` slug
 // is added to SERVICES in data.js.
 const ICONS = {
+  crane: (
+    <>
+      <path d="M5 21 L5 4 L19 4" stroke="#3E6B8A" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M5 8 L9 4" stroke="#3E6B8A" strokeWidth="1.4" opacity="0.7" />
+      <path d="M3 21 L8 21" stroke="#3E6B8A" strokeWidth="1.6" />
+      <path d="M16 4 L16 10" stroke="#3E6B8A" strokeWidth="1.4" />
+      <rect x="12.5" y="10" width="7" height="9" rx="0.5" stroke="#3E6B8A" strokeWidth="1.6" />
+    </>
+  ),
   shower: (
     <>
       <rect x="4" y="3" width="16" height="18" rx="1" stroke="#3E6B8A" strokeWidth="1.6" />
