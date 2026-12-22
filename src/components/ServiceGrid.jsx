@@ -10,9 +10,13 @@ import Reveal from './Reveal.jsx';
 // Each card shows a real project photo behind a navy gradient when the
 // service has `cardImage` set in data.js.
 // In-page anchors (#...) use a plain link so the browser scrolls to them.
-function CardLink({ to, ...props }) {
-  return to.startsWith('#') ? <a href={to} {...props} /> : <Link to={to} {...props} />;
-}
+// forwardRef matters: Reveal passes a ref to each card to watch it scroll
+// into view, and without it the cards stay invisible.
+const CardLink = React.forwardRef(function CardLink({ to, ...props }, ref) {
+  return to.startsWith('#')
+    ? <a ref={ref} href={to} {...props} />
+    : <Link ref={ref} to={to} {...props} />;
+});
 
 // `extraCards` adds cards after the services (same shape as SERVICES, with
 // `to` instead of `slug`); the homepage uses it for the crane/complex
