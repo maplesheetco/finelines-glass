@@ -84,6 +84,7 @@ function CompletedWorkCarousel() {
 const HERO_SLIDES = [
   { src: 'project-2', position: 'center 55%' },  // Bellevue Dr. exterior glass railing
   { src: 'project-3', position: 'center 50%' },  // Richmond shower enclosure
+  { src: 'project-207', position: 'center 40%' }, // crane lifting a large glass panel over a house roof
   { src: 'project-37', position: 'center 60%' }, // glass wine wall, lounge
   { src: 'project-87', position: 'center 62%' }, // floor-to-ceiling glass wall, floating stairs
   { src: 'project-9', position: 'center 50%' },  // West 34th shower enclosures
