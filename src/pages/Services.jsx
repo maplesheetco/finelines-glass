@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY, FAQ_GROUPS } from '../data.js';
-import ServiceGrid from '../components/ServiceGrid.jsx';
+import ServiceGrid, { CRANE_CARD } from '../components/ServiceGrid.jsx';
 import Reveal from '../components/Reveal.jsx';
 
 // FAQPage structured data, so Google can show these questions in search
@@ -40,7 +40,7 @@ export default function Services() {
               check our <Link to="/service-areas">service areas</Link> for the cities we cover.
             </p>
           </Reveal>
-          <ServiceGrid />
+          <ServiceGrid extraCards={[CRANE_CARD]} />
         </div>
       </section>
 
