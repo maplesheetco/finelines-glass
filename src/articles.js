@@ -536,7 +536,7 @@ export const ARTICLES = [
     slug: 'what-affects-the-cost-of-a-glass-project',
     title: 'What Affects the Cost of a Glass Shower, Railing, or Custom Glass Project?',
     seoTitle: 'What Affects the Cost of a Glass Project? | Finelines Glass',
-    metaDescription: 'Why glass showers, railings, and custom glass are quoted after a site visit: the site conditions, glass, hardware, and job complexity that shape the final price.',
+    metaDescription: 'What shapes the price of a glass shower, railing, or custom glass project: site conditions, glass, hardware, and job complexity, plus how to get a free estimate from your project specs.',
     keywords: ['glass shower cost Vancouver', 'glass railing cost Vancouver', 'frameless shower price', 'custom glass quote', 'glass installation estimate', 'what affects glass installation cost'],
     publishDate: 'November 2, 2026',
     publishAt: '2026-11-02T06:00:00-08:00', // PST: daylight saving ends Nov 1
@@ -546,7 +546,7 @@ export const ARTICLES = [
     excerpt: "\"How much does it cost?\" is the first question almost everyone asks. The honest answer is that it depends on the site and the job, and here's what actually moves the number.",
     intro: [
       '"How much will it cost?" is usually the first question people ask about a glass shower, a railing, or a custom glass piece, and it is a fair one. The honest answer is that it depends on what we find on site and how involved the job is.',
-      'Two showers that look similar in a photo can be very different jobs once we see the walls, the floor, and the access. That is why Finelines Glass quotes every project after looking at the actual space, rather than giving a price list that would not hold up.',
+      'Two showers that look similar in a photo can be very different jobs once we see the walls, the floor, and the access. That is why Finelines Glass prepares an estimate for each project from its own specs, drawings, and photos, rather than giving a price list that would not hold up.',
       'This guide explains what shapes the cost of a glass project, so you know what to expect and how to get an accurate estimate quickly.',
     ],
     blocks: [
@@ -578,16 +578,16 @@ export const ARTICLES = [
         ],
       },
       {
-        heading: 'Why We Quote After Seeing the Space',
-        flow: ['Tell us about the project', 'Site visit & measure', 'Written estimate', 'Install'],
+        heading: 'How We Estimate Each Project',
+        flow: ['Send your specs or drawings', 'Free estimate', 'On-site measure & template', 'Install'],
         paragraphs: [
-          'Every frameless enclosure, railing, and custom piece is measured and templated on site, because the glass has to fit the real walls and floors, not an ideal drawing. Seeing the space first is what lets us give you a price that will not change once the work starts.',
-          'A quote given without that visit has to either guess high to cover surprises, or guess low and change later. Neither is fair to you.',
+          'Estimates are free and are prepared from your project specs, drawings, and photos, so no site visit is needed to get a price.',
+          'Once you decide to go ahead, every frameless enclosure, railing, and custom piece is measured and templated on site before anything is ordered, because the glass has to fit the real walls and floors, not an ideal drawing.',
         ],
       },
       {
         heading: 'How to Get an Accurate Estimate Faster',
-        intro: 'You can help us scope the job before the site visit by sending:',
+        intro: 'The more we know up front, the more accurate your estimate. Send us:',
         bullets: [
           'A few photos of the space, including the walls, floor, and any existing glass.',
           'Rough dimensions, if you have them.',
@@ -595,20 +595,20 @@ export const ARTICLES = [
           'Any design ideas, such as glass type, hardware finish, or inspiration photos.',
           'Plans or drawings from your designer or contractor, for renovations and new builds.',
         ],
-        note: 'Our estimate request form lets you attach a photo or PDF, which is often the quickest way to get started.',
+        note: 'Start with the estimate request form, then email us your photos, drawings, or PDFs.',
       },
       {
         heading: 'Frequently Asked Questions',
         items: [
-          { title: 'Can you give me a price over the phone?', body: 'We are happy to talk through your project and what will affect the cost, but a firm price comes after we have seen and measured the space.' },
-          { title: 'Is the estimate free?', body: 'Requesting an estimate carries no obligation. Tell us about your project and we will walk you through the options.' },
-          { title: 'Will the price change after the quote?', body: 'Measuring on site before quoting is how we avoid surprises. If you change the design, glass, or hardware after the quote, we will update it with you before going ahead.' },
+          { title: 'Can you give me a price over the phone?', body: 'We are happy to talk through your project and what will affect the cost. For a price, send us your specs, drawings, or photos and we will prepare a written estimate.' },
+          { title: 'Is the estimate free?', body: 'Yes. Estimates are free and carry no obligation. We prepare them from your project specs or drawings, so no site visit is needed.' },
+          { title: 'Will the price change after the quote?', body: 'The estimate is based on the specs and details you send us, so the more complete they are, the fewer surprises. If you change the design, glass, or hardware after the estimate, we will update it with you before going ahead.' },
           { title: 'Why do two similar-looking projects cost different amounts?', body: 'Site conditions, access, layout, and the glass and hardware chosen often differ more than photos suggest. Those details are what the price is built on.' },
         ],
       },
     ],
     ctaNote: "Ready to find out what your project involves? Request an estimate and tell us about the space, and we'll take it from there.",
-    tagline: 'Every project is different. Final pricing is confirmed after a site visit and measurement.',
+    tagline: 'Every project is different. Estimates are free and prepared from your project specs.',
   },
   {
     slug: 'glass-shower-enclosures-for-small-bathrooms',
