@@ -74,7 +74,7 @@ export default function Services() {
           <p className="section-subheading" style={{ margin: '0 auto 28px' }}>
             From shower enclosures and glass railings to custom mirrors and specialty glass, we work
             with homeowners, designers, and contractors across the Lower Mainland. Tell us what
-            you're planning and we'll come back with a clear, no-obligation estimate.
+            you're planning and we'll come back with a clear, free estimate.
           </p>
           <a className="btn btn-primary" href="/request-estimate">Request an Estimate</a>
           <p className="cta-contact">

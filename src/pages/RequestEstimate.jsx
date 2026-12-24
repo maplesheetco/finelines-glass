@@ -178,7 +178,7 @@ export default function RequestEstimate() {
         <div className="container">
           <p className="hero-eyebrow">{COMPANY.shortName}</p>
           <h1>Request an Estimate</h1>
-          <p>A few quick questions so we can give you an accurate, no-obligation estimate.</p>
+          <p>A few quick questions so we can give you an accurate, free estimate based on your project specs or drawings.</p>
         </div>
       </section>
 
@@ -195,7 +195,7 @@ export default function RequestEstimate() {
             </div>
             <div className="how-it-works-item">
               <span className="how-it-works-badge">3</span>
-              <p>Free, no-obligation estimate</p>
+              <p>Free estimate from your project specs</p>
             </div>
           </div>
 

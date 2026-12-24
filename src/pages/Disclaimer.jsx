@@ -5,7 +5,7 @@ import { COMPANY } from '../data.js';
 // Disclaimer (/disclaimer). Covers the articles and guides, prices and
 // estimates, project photos and product information on the site. The owner
 // should review this text; it is not legal advice.
-export const DISCLAIMER_LAST_UPDATED = 'November 24, 2026';
+export const DISCLAIMER_LAST_UPDATED = 'December 23, 2026';
 
 export default function Disclaimer() {
   return (
@@ -43,9 +43,9 @@ export default function Disclaimer() {
           <h2>Prices, estimates and quotes</h2>
           <p>
             Nothing on this website is a quote or an offer. Any price ranges, timelines or examples are
-            general and may not reflect your project. An accurate quote needs a site visit and
-            measurements, and only a written quote from us sets out the scope, price and terms of your
-            job. Sending a form doesn't create a contract.
+            general and may not reflect your project. Our free estimates are prepared from your project
+            specs or drawings, final measurements are taken on site before anything is ordered, and only
+            a written quote from us sets out the scope, price and terms of your job. Sending a form doesn't create a contract.
           </p>
 
           <h2>Project photos</h2>
@@ -66,7 +66,7 @@ export default function Disclaimer() {
 
           <h2>Warranties</h2>
           <p>
-            Any warranty on our work or products is the one stated in your written quote or contract.
+            Our warranty covers our installation work, and the glass itself is covered by the supplier's warranty. The terms that apply to your job are the ones stated in your written quote or contract.
             Nothing on this website adds to or changes those terms.
           </p>
 

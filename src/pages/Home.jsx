@@ -140,7 +140,7 @@ export default function Home() {
       <section className="hero">
         <div className="container">
           <div className="hero-copy">
-            <div className="hero-eyebrow">{COMPANY.shortName} &middot; Vancouver, BC &middot; {COMPANY.yearsExperience} Years in Business</div>
+            <div className="hero-eyebrow">{COMPANY.shortName} &middot; Vancouver, BC &middot; Since 1994</div>
             <h1>Custom glass, railings &amp; mirrors, built to last.</h1>
             <p>
               {COMPANY.shortName} is a Vancouver-based team of glass installers serving homes and

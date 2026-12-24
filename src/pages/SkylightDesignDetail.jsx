@@ -37,7 +37,7 @@ export default function SkylightDesignDetail() {
         <div className="container">
           <p className="service-crumb">
             {COMPANY.shortName} / <Link to="/services">Services</Link> /{' '}
-            <Link to="/services/skylights">Skylights (New or Replacement)</Link> / {design.title}
+            <Link to="/services/skylights">Skylights</Link> / {design.title}
           </p>
           <h1>{design.number}. {design.title}</h1>
           <p>{design.subtitle}</p>
