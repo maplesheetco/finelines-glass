@@ -330,7 +330,7 @@ export const SERVICES = [
     ],
   },
   {
-    title: 'Interior & Exterior Glass Railing',
+    title: 'Glass Railings',
     slug: 'glass-railings',
     // Search listing and page heading. People search "glass railings <city>",
     // so these say "glass railings" and where we work (see seo.js).
@@ -371,16 +371,16 @@ export const SERVICES = [
     // Service card background: 800px copy of project-2 (Bellevue Dr. exterior glass railing).
     cardImage: 'service-card-glass-railings',
     cardImagePosition: 'center 50%',
-    detail: 'Glass railings keep a deck, balcony, or staircase feeling open instead of walling off the view, while still meeting BC Building Code requirements. We install both post-and-panel and frameless (glass-only) systems, with base-shoe or standoff mounting depending on the structure.',
+    detail: 'Glass railings keep a deck, balcony, or staircase feeling open instead of walling off the view, while still meeting BC Building Code requirements. We install both post-and-panel and all-glass (frameless) systems, with base-shoe or standoff mounting depending on the structure.',
     highlights: [
-      'Post-and-panel and frameless (glass-only) systems',
+      'Post-and-panel and all-glass (frameless) systems',
       'Base-shoe or standoff mounting to suit your structure',
       'Built to meet BC Building Code height and load requirements',
       'Suited to decks, balconies, and interior or exterior stairs',
     ],
   },
   {
-    title: 'Wine Cellars',
+    title: 'Glass Wine Cellars',
     slug: 'wine-cellars',
     // Search listing and page heading (see seo.js), naming the service and
     // where we work, like the railings and shower pages.
@@ -432,7 +432,7 @@ export const SERVICES = [
     ],
   },
   {
-    title: 'Commercial Glazing & Office Partition',
+    title: 'Commercial Glazing & Office Partitions',
     slug: 'commercial-glazing-office-partitions',
     // Search listing and page heading (see seo.js), naming the service and
     // where we work, like the railings, shower and wine cellar pages.
@@ -536,7 +536,7 @@ export const SERVICES = [
     },
   },
   {
-    title: 'Window Replacement & Window Film Application',
+    title: 'Window Replacement & Window Film',
     slug: 'window-replacement-film',
     // Search listing and page heading (see seo.js).
     seoTitle: 'Window Replacement & Window Film in Vancouver | Finelines Glass',
@@ -585,7 +585,7 @@ export const SERVICES = [
     },
   },
   {
-    title: 'Skylights (New or Replacement)',
+    title: 'Skylights',
     slug: 'skylights',
     // Search listing and page heading (see seo.js). Searches are mostly for
     // skylight replacement, so the title leads with it.
@@ -1083,9 +1083,9 @@ export const PROJECTS = [
 // of badges near the top of the homepage.
 export const TRUST_BADGES = [
   'BC Building Code Compliant',
-  'Warranties on All Railing Products',
-  `${COMPANY.yearsExperience} Years in Construction`,
-  `Serving ${COMPANY.serviceAreas[0]} & Beyond`,
+  'Warranty on Our Installation Work',
+  'Family-Run Since 1994',
+  'Serving the Lower Mainland & Fraser Valley',
 ];
 
 // Real customer quotes only (first name + neighbourhood is plenty). The
@@ -1125,7 +1125,16 @@ export const FAQ_GROUPS = [
     faqs: [
       {
         q: 'How much does a project like this usually cost?',
-        a: "It depends on the hardware, glass, and finish choices for your project, so pricing varies from job to job. Reach out and we'll walk you through the options to give you a clear, no-obligation estimate.",
+        a: "It depends on the hardware, glass, and finish choices for your project, so pricing varies from job to job. Reach out and we'll walk you through the options to give you a clear, free estimate.",
+      },
+      {
+        q: 'Are your estimates free?',
+        a: "Yes. We prepare estimates free of charge from your project specs or drawings, so no site visit is needed to get a price. Once you go ahead, we measure and template on site before anything is ordered.",
+        link: { to: '/request-estimate', label: 'Request a free estimate' },
+      },
+      {
+        q: 'Is your work covered by a warranty?',
+        a: "Our warranty covers our installation work. The glass itself is covered by the supplier's warranty. The details for your project are set out in your estimate or contract.",
       },
       {
         q: 'Do you sell glass only, or do repairs?',

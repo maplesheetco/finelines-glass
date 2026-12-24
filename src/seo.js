@@ -9,7 +9,7 @@
 //     Google, Facebook, iMessage etc. see the right title without running
 //     JavaScript) and generates /sitemap.xml.
 // ---------------------------------------------------------------------------
-import { COMPANY, SERVICES, CITY_PAGES, FAQ_GROUPS } from './data.js';
+import { COMPANY, SERVICES, CITY_PAGES, FAQ_GROUPS, PROJECTS } from './data.js';
 import { SHOWER_DESIGNS, RAILING_DESIGNS, WINE_DESIGNS, PARTITION_DESIGNS, MIRROR_DESIGNS, WINDOW_DESIGNS, SKYLIGHT_DESIGNS, CUSTOM_GLASS_DESIGNS } from './designs.js';
 import { ARTICLES } from './articles.js';
 
@@ -49,7 +49,7 @@ const STATIC_PAGES = {
   },
   '/articles': {
     title: `Glass Tips & Guides | ${BRAND} Articles`,
-    description: 'Practical guides on frameless showers, glass railings, mirrors and hardware finishes from a Vancouver glass installer with 30+ years of experience.',
+    description: 'Practical guides on frameless showers, glass railings, mirrors and hardware finishes from a family-run Vancouver glass installer, in business since 1994.',
   },
   '/contact': {
     title: `Contact ${BRAND} | ${COMPANY.phone}`,
@@ -61,7 +61,7 @@ const STATIC_PAGES = {
   },
   '/request-estimate': {
     title: `Request a Free Estimate | ${BRAND}`,
-    description: 'Tell us about your shower, railing, mirror, window or custom glass project and Finelines Glass will get back to you with an estimate.',
+    description: 'Free estimates from your project specs or drawings. Tell us about your shower, railing, mirror, window or custom glass project and we will get back to you.',
   },
   '/privacy-policy': {
     title: `Privacy Policy | ${BRAND}`,
@@ -69,7 +69,7 @@ const STATIC_PAGES = {
   },
   '/disclaimer': {
     title: `Disclaimer | ${BRAND}`,
-    description: 'Finelines Glass articles and guides are general information, not engineering or code advice. Quotes need a site visit; photos show past work.',
+    description: 'Finelines Glass articles and guides are general information, not engineering or code advice. Estimates come from your specs; photos show past work.',
   },
 };
 
@@ -118,6 +118,16 @@ export function normalizePath(pathname) {
   return p === '' ? '/' : p;
 }
 
+// Share photo for a city page: the first photo of its first local job, or
+// the railings card photo when the city has no job of its own yet.
+function cityShareImage(city) {
+  for (const name of city.projects) {
+    const project = PROJECTS.find((p) => p.name === name);
+    if (project && project.photos.length) return project.photos[0].src;
+  }
+  return '/images/service-card-glass-railings.jpg';
+}
+
 // Returns { path, title, description, image, noindex } for a URL path.
 export function getPageMeta(pathname, now = new Date()) {
   const path = normalizePath(pathname);
@@ -132,6 +142,7 @@ export function getPageMeta(pathname, now = new Date()) {
         meta = {
           title: service.seoTitle || withBrand(service.title),
           description: clip(service.seoDescription || service.blurb),
+          image: `/images/${service.cardImage}.jpg`,
         };
       } else if (service) {
         const design = (DESIGNS_BY_SERVICE[slug] || []).find((d) => d.slug === designSlug);
@@ -153,6 +164,7 @@ export function getPageMeta(pathname, now = new Date()) {
         meta = {
           title: `Glass Railings & Showers in ${city.name}, BC | ${BRAND}`,
           description: clip(`Glass railings for stairs, decks and balconies, frameless showers, mirrors and custom glass installed in ${city.name} and across ${city.area}. Free estimates.`),
+          image: cityShareImage(city),
         };
       }
     }

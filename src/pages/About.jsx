@@ -53,8 +53,9 @@ export default function About() {
             <p style={copy}>
               {/* TODO: swap in a real welcome note from whoever runs the shop, ideally with a name and photo — see the website report. */}
               We care about getting the details right. Every job is measured on site, railings are
-              built to meet BC Building Code and local requirements, and we back our railing products
-              with a warranty, because we want you living with the work, not worrying about it.
+              built to meet BC Building Code and local requirements, and our installation work is covered
+              by our warranty (the glass itself carries the supplier's warranty), because we want you
+              living with the work, not worrying about it.
             </p>
           </Reveal>
           {/* TODO (owner to confirm): a few lines on how the business started — founding year, who started it, and how it became a family business. */}
