@@ -9,7 +9,13 @@ import React, { useEffect, useState } from 'react';
 // page has loaded, each next photo is fetched one slide ahead, so visitors
 // never download photos they don't reach. Visitors who ask for reduced
 // motion see the first photo only.
-export default function PhotoSlideshow({ slides, interval = 6000, className = 'hero-slides', label, eager = true }) {
+//
+// `sizes` (optional) is the CSS sizes value for how wide the slideshow shows.
+// When it is given, every slide must also have an 800px copy in
+// public/images (<name>-800.webp and <name>-800.jpg), and phones download
+// that smaller copy instead of the 1400px one. This is what makes the
+// homepage hero quick on mobile.
+export default function PhotoSlideshow({ slides, interval = 6000, className = 'hero-slides', label, eager = true, sizes }) {
   const [index, setIndex] = useState(0);
   const [loadRest, setLoadRest] = useState(false);
   // How many slides are in the page so far (only ever grows).
@@ -46,9 +52,15 @@ export default function PhotoSlideshow({ slides, interval = 6000, className = 'h
         if (i >= mounted) return null;
         return (
           <picture key={slide.src} className={`hero-slide${i === index ? ' active' : ''}`}>
-            <source srcSet={`/images/${slide.src}.webp`} type="image/webp" />
+            <source
+              srcSet={sizes ? `/images/${slide.src}-800.webp 800w, /images/${slide.src}.webp 1400w` : `/images/${slide.src}.webp`}
+              sizes={sizes}
+              type="image/webp"
+            />
             <img
               src={`/images/${slide.src}.jpg`}
+              srcSet={sizes ? `/images/${slide.src}-800.jpg 800w, /images/${slide.src}.jpg 1400w` : undefined}
+              sizes={sizes}
               alt=""
               style={{ objectPosition: slide.position }}
               loading={i === 0 && eager ? 'eager' : 'lazy'}

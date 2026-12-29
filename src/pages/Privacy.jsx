@@ -7,7 +7,7 @@ import { COMPANY } from '../data.js';
 // site actually does: if a new tool is added (chat widget, ads pixel, booking
 // app, paid Formspree uploads), add it under "Services we use" and bump
 // LAST_UPDATED. The owner should review this text; it is not legal advice.
-export const PRIVACY_LAST_UPDATED = 'November 24, 2026';
+export const PRIVACY_LAST_UPDATED = 'December 29, 2026';
 
 const mail = <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>;
 
@@ -83,7 +83,7 @@ export default function Privacy() {
           <p>We rely on a few trusted service providers to run the website and our business. They handle information only to provide their service to us:</p>
           <ul>
             <li><strong>Formspree</strong> receives website form submissions and emails them to us.</li>
-            <li><strong>Google</strong> provides Google Analytics, our email (Gmail), the map on our Contact page and the website's fonts. Loading the map or fonts sends your IP address to Google.</li>
+            <li><strong>Google</strong> provides Google Analytics, our email (Gmail) and the map on our Contact page. Loading the map sends your IP address to Google. The website's fonts are stored on our own site, so they don't contact Google.</li>
             <li><strong>Vercel</strong> hosts the website and, like any web host, keeps short-term technical logs (such as IP addresses) for security and reliability.</li>
             <li>We may also share project details with suppliers or partner trades when needed to complete your job.</li>
           </ul>

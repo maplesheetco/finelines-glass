@@ -38,6 +38,8 @@ function CompletedWorkCarousel() {
             src={PROJECTS_PREVIEW[index].src}
             alt={PROJECTS_PREVIEW[index].caption}
             className="carousel-image"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <button
@@ -81,6 +83,8 @@ function CompletedWorkCarousel() {
 
 // Homepage hero: a slow crossfade through finished project photos (picked by
 // Lino from the Projects page), shown by components/PhotoSlideshow.jsx.
+// Each photo also has an 800px copy (project-N-800.webp/.jpg) that phones
+// load instead of the full 1400px file; add one when you add a photo here.
 const HERO_SLIDES = [
   { src: 'project-2', position: 'center 55%' },  // Bellevue Dr. exterior glass railing
   { src: 'project-3', position: 'center 50%' },  // Richmond shower enclosure
@@ -97,6 +101,9 @@ const HERO_SLIDES = [
   { src: 'project-4', position: 'center 50%' },  // interior glass railing
 ];
 const HERO_INTERVAL = 6000;
+// Phones show the hero as a card the width of the screen (max 560px);
+// desktops show it across half the screen, so they keep the full photo.
+const HERO_SIZES = '(max-width: 860px) min(calc(100vw - 40px), 560px), 1400px';
 
 // Crane lifts and complex installs (Lino, 2026-12-21): Finelines arranges the
 // site preparation for every glass lift, and arranges the crane lift whenever
@@ -157,7 +164,7 @@ export default function Home() {
             </p>
           </div>
           <div className="hero-graphic">
-            <PhotoSlideshow slides={HERO_SLIDES} interval={HERO_INTERVAL} />
+            <PhotoSlideshow slides={HERO_SLIDES} interval={HERO_INTERVAL} sizes={HERO_SIZES} />
           </div>
         </div>
       </section>
